@@ -7,7 +7,7 @@ import { LINKS } from '../site';
  *              Once LINKS.steam holds the store URL, the section renders a static wishlist link (never the iframe widget).
  */
 export const FEATURES = {
-  steamTeaser: 'hidden' as 'hidden' | 'planned',
+  steamTeaser: 'planned' as 'hidden' | 'planned',
   memberCount: false,
 };
 

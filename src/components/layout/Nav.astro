@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import wordmark from '../../assets/brand/wordmark.png';
 import { UI, homeAnchor, ROUTES, type Lang, type RouteKey } from '../../i18n';
 import LangSwitch from './LangSwitch.astro';
+import { LINKS } from '../../site';
 
 interface Props { lang: Lang; route: RouteKey; alternates: { en: string; de: string } }
 const { lang, route, alternates } = Astro.props;
@@ -16,7 +17,7 @@ const links = [
   ['faq', t.faq],
 ] as const;
 const home = ROUTES.home[lang];
-const join = route === 'alpha' ? '#alpha' : homeAnchor(lang, 'alpha');
+const join = LINKS.steam;
 ---
 <header class="c-nav" data-nav>
   <div class="c-nav__bar">
@@ -40,7 +41,7 @@ const join = route === 'alpha' ? '#alpha' : homeAnchor(lang, 'alpha');
 
     <div class="c-nav__end">
       <LangSwitch lang={lang} alternates={alternates} />
-      <a class="p-btn p-btn--gold p-btn--sm c-nav__join" href={join}>{t.join}</a>
+      <a class="p-btn p-btn--gold p-btn--sm c-nav__join" href={join} target="_blank" rel="noopener" aria-label={`${t.join} ${UI[lang].common.newTabSteam}`}><span class="c-nav__long">{t.join}</span><span class="c-nav__short">{t.joinShort}</span></a>
       <button class="c-nav__menu" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" data-menu-open>
         <svg viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z" /></svg>
         <span class="u-sr">{t.menu}</span>
@@ -60,7 +61,7 @@ const join = route === 'alpha' ? '#alpha' : homeAnchor(lang, 'alpha');
       <ul class="c-menu__links">
         {links.map(([id, label]) => <li><a href={homeAnchor(lang, id)} data-menu-link>{label}</a></li>)}
       </ul>
-      <a class="p-btn p-btn--gold c-menu__join" href={join} data-menu-link>{t.join}</a>
+      <a class="p-btn p-btn--gold c-menu__join" href={join} target="_blank" rel="noopener" data-menu-link>{t.join}<span class="u-sr"> {UI[lang].common.newTabSteam}</span></a>
       <LangSwitch lang={lang} alternates={alternates} />
     </div>
   </dialog>
@@ -115,6 +116,8 @@ const join = route === 'alpha' ? '#alpha' : homeAnchor(lang, 'alpha');
     .c-nav__word { display: none; }
   }
   .c-nav__join { white-space: nowrap; }
+  .c-nav__long { display: none; }
+  @media (min-width: 48rem) { .c-nav__long { display: inline; } .c-nav__short { display: none; } }
   @media (max-width: 30rem) {
     .c-nav__bar { gap: var(--sp-3); }
     .c-nav__join { padding: 0 12px; font-size: 0.9rem; }

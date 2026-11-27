@@ -4,11 +4,13 @@ import heroPoster from '../../assets/posters/hero.webp';
 import logo from '../../assets/brand/logo-alpha.webp';
 import { HOME } from '../../i18n/home';
 import { HERO_LOOP } from '../../data/videos';
-import { homeAnchor, type Lang } from '../../i18n';
+import { UI, type Lang } from '../../i18n';
+import { LINKS } from '../../site';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = HOME[lang].hero;
+const c = UI[lang].common;
 const logoImg = await getImage({ src: logo, format: 'webp', width: 942 });
 ---
 <section class="c-hero" aria-labelledby="hero-title" data-hero>
@@ -38,9 +40,9 @@ const logoImg = await getImage({ src: logo, format: 'webp', width: 942 });
     </h1>
     <p class="c-hero__tagline">{t.tagline}</p>
     <div class="c-hero__ctas">
-      <a class="p-btn p-btn--gold c-hero__join" href={homeAnchor(lang, 'alpha')}>
+      <a class="p-btn p-btn--gold c-hero__join" href={LINKS.steam} target="_blank" rel="noopener">
         <svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M2 1h1v1h1v1h1v1h1v1H5v1H4v1H3v1H2z" /></svg>
-        {t.join}
+        {t.join}<span class="u-sr"> {c.newTabSteam}</span>
       </a>
       <button class="p-btn p-btn--game c-hero__trailer" type="button" data-open-trailer>
         <svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M1 1h6v6H1zM2 2v4h4V2zM3 3h1v1h1v1H4v1H3z" /></svg>

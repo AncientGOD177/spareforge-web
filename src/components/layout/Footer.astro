@@ -17,9 +17,10 @@ const game = [
   [homeAnchor(lang, 'roadmap'), n.roadmap],
   [ROUTES.devlog[lang], 'Devlog'],
   [homeAnchor(lang, 'faq'), n.faq],
-  [ROUTES.alpha[lang], n.join],
+  [ROUTES.alpha[lang], UI[lang].common.steamPage],
 ];
 const community = [
+  [LINKS.steam, 'Steam'],
   [LINKS.discord, 'Discord'],
   [LINKS.tiktok, 'TikTok'],
   [LINKS.instagram, 'Instagram'],
@@ -50,7 +51,7 @@ const motionLabel = lang === 'de'
       </nav>
       <nav class="c-foot__col" aria-label={t.community}>
         <h2>{t.community}</h2>
-        <ul>{community.map(([href, label]) => <li><a href={href} rel="noopener">{label}</a></li>)}</ul>
+        <ul>{community.map(([href, label]) => <li><a href={href} rel="noopener"{...(href === LINKS.steam ? { target: '_blank' } : {})}>{label}</a></li>)}</ul>
       </nav>
       <nav class="c-foot__col" aria-label={t.legal}>
         <h2>{t.legal}</h2>

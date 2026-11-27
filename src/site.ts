@@ -21,9 +21,9 @@ export const WEB3FORMS_KEY: string =
 export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export const LINKS = {
-  // The itch.io page is key-only. It may be named as a profile, never offered as a download.
+  // itch.io gets no more updates (Steam only). It stays in JSON-LD sameAs for entity matching, never as a visible link.
   itch: 'https://spareforge.itch.io/spareforge',
-  steam: '', // set when the Steam page is live (see src/data/features.ts)
+  steam: 'https://store.steampowered.com/app/5626820', // Steam store page, status Coming Soon
   discord: 'https://discord.gg/wkMzgF4yV9',
   tiktok: 'https://www.tiktok.com/@spareforge',
   instagram: 'https://www.instagram.com/spareforgegame',

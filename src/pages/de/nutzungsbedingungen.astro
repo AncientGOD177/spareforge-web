@@ -4,23 +4,22 @@ import { OPERATOR, CONTACT_EMAIL, UPDATED } from '../../site';
 import { ROUTES } from '../../i18n';
 const stand = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(UPDATED));
 ---
-<Prose lang="de" route="terms" title="Nutzungsbedingungen · SpareForge" heading="Nutzungsbedingungen" kicker="Rechtliches" updated={stand} description="Bedingungen für die Nutzung von spareforge.net und der kostenlosen SpareForge-Alpha.">
+<Prose lang="de" route="terms" title="Nutzungsbedingungen · SpareForge" heading="Nutzungsbedingungen" kicker="Rechtliches" updated={stand} description="Bedingungen für die Nutzung von spareforge.net und der SpareForge-Alpha.">
   <p>Diese Bedingungen gelten für spareforge.net und das Spiel SpareForge, angeboten von {OPERATOR} (siehe <a href={ROUTES.impressum.de}>Impressum</a>). Mit der Nutzung der Website oder des Spiels stimmst du ihnen zu.</p>
 
   <h2>1. Die Website</h2>
   <p>Die Website informiert über das Spiel. Bitte missbrauche sie nicht, störe sie nicht und rufe sie nicht automatisiert in einer Weise ab, die sie belastet. Das Kontaktformular ist nur für echte Anfragen gedacht.</p>
 
-  <h2>2. Alpha-Zugang</h2>
+  <h2>2. Zugang über Steam</h2>
   <ul>
-    <li>Die Alpha ist <strong>kostenlos</strong>. Der Zugang erfolgt über einen persönlichen itch.io-Key, den du auf unserem Discord-Server anfragen kannst. Ein Anspruch auf einen Key besteht nicht; über Bewerbungen entscheidet das Team.</li>
-    <li>Keys sind persönlich. Bitte gib sie nicht weiter, tausche oder verkaufe sie nicht. Weitergegebene oder missbrauchte Keys können gesperrt werden.</li>
-    <li>Installation und Updates laufen über itch.io; für deren Dienste gelten die Bedingungen von itch.io und Discord.</li>
+    <li>Das Spiel wird ausschließlich über Steam verteilt. Den Playtest-Zugang kannst du auf der Steam-Shopseite anfragen. Ein Anspruch auf Zugang besteht nicht.</li>
+    <li>Installation und Updates laufen über Steam; für deren Dienste gelten die Bedingungen von Steam (Valve) und Discord.</li>
   </ul>
 
   <h2>3. Alpha-Status</h2>
   <ul>
     <li>SpareForge ist eine <strong>Alpha</strong>. Das Spiel kann Fehler enthalten, sich zwischen Versionen ändern, und Fortschritt kann verloren gehen oder zurückgesetzt werden. Sichere deine Spielstände, wenn sie dir wichtig sind.</li>
-    <li>Als geplant beschriebene Funktionen (zum Beispiel Online-Koop über Steam, ein Steam-Release oder In-App-Käufe) sind nicht Teil der Alpha und können sich ändern oder ausbleiben.</li>
+    <li>Als geplant beschriebene Funktionen sind nicht Teil der Alpha und können sich ändern oder ausbleiben.</li>
     <li>Wir können die Alpha jederzeit ändern, pausieren oder beenden.</li>
   </ul>
 

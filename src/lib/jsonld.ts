@@ -28,14 +28,14 @@ export function homeGraph(lang: Lang, posters: Record<string, string>) {
       {
         '@type': 'Organization', '@id': `${SITE}/#org`, name: 'SpareForge', url: `${SITE}/`,
         logo: abs('/icon-512.png'),
-        // The key-only itch page is listed for entity matching only; it is never a visible link.
+        // The itch page is listed for entity matching only (no more updates there); it is never a visible link.
         sameAs: [LINKS.itch, LINKS.discord, LINKS.youtube, LINKS.tiktok, LINKS.instagram, LINKS.steam].filter(Boolean),
       },
       {
         '@type': 'VideoGame', '@id': `${SITE}/#game`, name: 'SpareForge', url: home,
         description: lang === 'de'
-          ? 'Eigenständiges Pixel-Action-RPG als kostenlose Alpha mit LAN-Koop für bis zu 4 Spieler.'
-          : 'Original pixel-art action RPG in free alpha with 4-player LAN co-op.',
+          ? 'Eigenständiges Pixel-Action-RPG mit LAN-Koop für bis zu 4 Spieler, bald auf Steam.'
+          : 'Original pixel-art action RPG with 4-player LAN co-op, coming soon to Steam.',
         image: abs(lang === 'de' ? '/img/og-v2-de.jpg' : '/img/og-v2.jpg'),
         genre: ['Action RPG', 'Pixel art', 'Co-op'],
         gamePlatform: 'PC', operatingSystem: 'Windows',

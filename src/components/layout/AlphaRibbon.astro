@@ -1,11 +1,13 @@
 ---
 import { BUILD } from '../../data/build';
-import { homeAnchor, type Lang } from '../../i18n';
+import { UI, type Lang } from '../../i18n';
+import { LINKS } from '../../site';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = lang === 'de'
-  ? { text: 'kostenlos, Discord-Key nötig', link: 'Was ist neu', dismiss: 'Hinweis ausblenden', label: 'Alpha-Hinweis' }
-  : { text: 'free, Discord key required', link: "What's new", dismiss: 'Hide this notice', label: 'Alpha notice' };
+  ? { text: 'bald auf Steam', link: 'Auf die Wunschliste', dismiss: 'Hinweis ausblenden', label: 'Steam-Hinweis' }
+  : { text: 'coming soon on Steam', link: 'Wishlist on Steam', dismiss: 'Hide this notice', label: 'Steam notice' };
+const c = UI[lang].common;
 ---
 <!-- Dismissal is remembered per build (sf:ribbon = version), written only when the visitor clicks. -->
 <aside class="c-ribbon" data-ribbon={BUILD.version} aria-label={t.label}>
@@ -14,7 +16,7 @@ const t = lang === 'de'
     <strong>{BUILD.stage.toUpperCase()} {BUILD.version}</strong>
     <span class="c-ribbon__sep" aria-hidden="true">·</span>
     <span class="c-ribbon__long">{t.text}</span>
-    <a href={homeAnchor(lang, 'roadmap')}>{t.link} <span aria-hidden="true">→</span></a>
+    <a href={LINKS.steam} target="_blank" rel="noopener">{t.link} <span aria-hidden="true">→</span><span class="u-sr"> {c.newTabSteam}</span></a>
   </p>
   <button class="c-ribbon__close" type="button" data-ribbon-close>
     <svg viewBox="0 0 8 8" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M1 1h1v1h1v1h2V2h1V1h1v1H6v1H5v2h1v1h1v1H6V6H5V5H3v1H2v1H1V6h1V5h1V3H2V2H1z" /></svg>

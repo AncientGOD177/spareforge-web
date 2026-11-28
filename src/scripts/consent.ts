@@ -97,8 +97,10 @@ function sync() {
 }
 
 widgets.forEach((w) => {
-  w.querySelector<HTMLElement>('[data-steam-load]')!.hidden = false; // JS available: offer the button
-  w.querySelector<HTMLElement>('[data-steam-js]')!.hidden = false;
+  const loadEl = w.querySelector<HTMLElement>('[data-steam-load]');
+  if (loadEl) loadEl.hidden = false; // JS available: offer the button
+  const jsEl = w.querySelector<HTMLElement>('[data-steam-js]');
+  if (jsEl) jsEl.hidden = false;
   w.querySelector('[data-steam-load]')?.addEventListener('click', () => {
     w.dataset.once = '1'; // this page view only, nothing is stored
     load(w, true);

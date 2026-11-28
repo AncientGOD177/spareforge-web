@@ -11,7 +11,7 @@ export const ADDRESS = {
   country: COUNTRY,
 } as const;
 /** Date the legal texts were last revised. */
-export const UPDATED = '2026-10-15';
+export const UPDATED = '2026-11-28';
 
 // Web3Forms access key for the contact form. Web3Forms keys are public by design
 // (they sit in front-end HTML and only allow sending mail to the owner's inbox).
@@ -21,8 +21,6 @@ export const WEB3FORMS_KEY: string =
 export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 export const LINKS = {
-  // itch.io gets no more updates (Steam only). It stays in JSON-LD sameAs for entity matching, never as a visible link.
-  itch: 'https://spareforge.itch.io/spareforge',
   steam: 'https://store.steampowered.com/app/5626820', // Steam store page, status Coming Soon
   discord: 'https://discord.gg/wkMzgF4yV9',
   tiktok: 'https://www.tiktok.com/@spareforge',

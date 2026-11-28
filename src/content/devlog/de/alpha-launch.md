@@ -8,6 +8,8 @@ summary: "SpareForge startet in die Alpha: 20 Gebiete, 12 Jobs, Beute in sechs S
 
 Hallo zusammen!
 
+> **Update 28.11.2026:** SpareForge wird nur noch über Steam verteilt; die itch.io-Seite wird abgeschaltet.
+
 SpareForge ist ab heute auf itch.io spielbar. Es ist ein Action-RPG im Geist der klassischen Online-Rollenspiele: Level farmen, Jobs wechseln, auf seltene Drops hoffen und die Lieblingswaffe beim Schmied auf +10 bringen. Das Ganze in Echtzeit, offline auf deinem PC, allein oder mit bis zu drei Freunden im LAN.
 
 ## Was schon drin ist

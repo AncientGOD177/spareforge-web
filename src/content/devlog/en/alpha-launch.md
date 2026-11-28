@@ -8,6 +8,8 @@ summary: "SpareForge enters alpha: 20 regions, 12 jobs, loot in six rarities and
 
 Hi everyone!
 
+> **Update 28.11.2026:** SpareForge is now distributed only through Steam; the itch.io page is being shut down.
+
 SpareForge is now playable on itch.io. It's an action RPG in the spirit of the classic online RPGs: grind levels, change jobs, hunt for rare drops and get your favourite weapon refined to +10 at the blacksmith. It all happens in real time, offline on your own PC, solo or with up to three friends over LAN.
 
 ## What's already in

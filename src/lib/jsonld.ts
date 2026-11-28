@@ -28,8 +28,7 @@ export function homeGraph(lang: Lang, posters: Record<string, string>) {
       {
         '@type': 'Organization', '@id': `${SITE}/#org`, name: 'SpareForge', url: `${SITE}/`,
         logo: abs('/icon-512.png'),
-        // The itch page is listed for entity matching only (no more updates there); it is never a visible link.
-        sameAs: [LINKS.itch, LINKS.discord, LINKS.youtube, LINKS.tiktok, LINKS.instagram, LINKS.steam].filter(Boolean),
+        sameAs: [LINKS.discord, LINKS.youtube, LINKS.tiktok, LINKS.instagram, LINKS.steam].filter(Boolean),
       },
       {
         '@type': 'VideoGame', '@id': `${SITE}/#game`, name: 'SpareForge', url: home,
@@ -44,7 +43,7 @@ export function homeGraph(lang: Lang, posters: Record<string, string>) {
         inLanguage: ['en', 'de', 'fr', 'es', 'it', 'pt-BR', 'pl', 'ru', 'tr', 'zh-CN', 'ja', 'ko'],
         publisher: { '@id': `${SITE}/#org` }, author: { '@id': `${SITE}/#org` },
         trailer: { '@id': `${SITE}/#video-trailer` },
-        sameAs: [LINKS.itch, LINKS.steam].filter(Boolean),
+        sameAs: [LINKS.steam].filter(Boolean),
       },
       video(TRAILER),
       ...SHORTS.map(video),

@@ -51,6 +51,7 @@ button { font: inherit; color: inherit; }
 }
 
 html.has-consent body { padding-bottom: var(--consent-h, 0px); }
+html.has-consent { scroll-padding-bottom: calc(var(--consent-h, 0px) + 16px); }
 
 .u-sr {
   position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;

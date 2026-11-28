@@ -52,7 +52,7 @@ const motionLabel = lang === 'de'
       </nav>
       <nav class="c-foot__col" aria-label={t.community}>
         <h2>{t.community}</h2>
-        <ul>{community.map(([href, label]) => <li><a href={href} rel="noopener"{...(href === LINKS.steam ? { target: '_blank' } : {})}>{label}</a></li>)}</ul>
+        <ul>{community.map(([href, label]) => <li><a href={href} rel="noopener"{...(href === LINKS.steam ? { target: '_blank' } : {})}>{label}{href === LINKS.steam && <span class="u-sr"> {UI[lang].common.newTabSteam}</span>}</a></li>)}</ul>
       </nav>
       <nav class="c-foot__col" aria-label={t.legal}>
         <h2>{t.legal}</h2>

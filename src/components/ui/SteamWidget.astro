@@ -1,18 +1,18 @@
 ---
 import { STEAM_WIDGET_URL, LINKS } from '../../site';
 import { WIDGET } from '../../i18n/consent';
-import { ROUTES, type Lang } from '../../i18n';
+import { ROUTES, UI, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = WIDGET[lang];
-const c = { newTab: lang === 'de' ? '(öffnet die Steam-Shopseite in einem neuen Tab)' : '(opens the Steam store page in a new tab)' };
+const c = { newTab: UI[lang].common.newTabSteam };
 ---
 <!-- Gated embed. The iframe URL lives only in data-src; src/scripts/consent.ts creates the iframe
      after consent (global, or one click on this card). Without it, the page makes no request to Steam. -->
 <div class="c-steamw p-frame" data-steam-widget data-src={STEAM_WIDGET_URL} data-title={t.frameTitle}>
   <div class="c-steamw__gate" data-steam-gate>
     <h3 class="c-steamw__title">{t.title}</h3>
-    <p class="c-steamw__text">{t.text} <a href={ROUTES.privacy[lang]}>{t.privacy}</a></p>
+    <p class="c-steamw__text">{t.text} <span data-steam-js hidden>{t.textJs}</span> <a href={ROUTES.privacy[lang]}>{t.privacy}</a></p>
     <button class="p-btn p-btn--gold p-btn--sm" type="button" data-steam-load hidden>{t.load}</button>
     <a class="c-steamw__link" href={LINKS.steam} target="_blank" rel="noopener">{t.link}<span class="u-sr"> {c.newTab}</span></a>
   </div>

@@ -5,7 +5,8 @@ export const CONSENT = {
   en: {
     label: 'Cookie notice',
     title: 'Cookies and external content',
-    text: 'The site only stores what it needs to work: this choice and the settings you pick yourself. Optionally, it can load external content from Steam, which sends data to Valve. You decide. Your choice is saved on this device for 12 months, and you can change it at any time.',
+    text: 'We only store what the site needs. Optionally we load the Steam widget; Valve then receives your IP address. Details are in the privacy policy.',
+    panelNote: 'Your choice is saved on this device for 12 months. You can change it at any time via "Cookie settings" in the footer.',
     acceptAll: 'Accept all',
     necessaryOnly: 'Only necessary',
     settings: 'Settings',
@@ -22,7 +23,8 @@ export const CONSENT = {
   de: {
     label: 'Cookie-Hinweis',
     title: 'Cookies und externe Inhalte',
-    text: 'Die Website speichert nur, was sie zum Funktionieren braucht: diese Auswahl und die Einstellungen, die du selbst triffst. Optional kann sie externe Inhalte von Steam laden, wobei Daten an Valve übertragen werden. Du entscheidest. Deine Auswahl wird 12 Monate auf diesem Gerät gespeichert und lässt sich jederzeit ändern.',
+    text: 'Wir speichern nur, was die Seite braucht. Optional laden wir das Steam-Widget; dabei erhält Valve deine IP-Adresse. Details in der Datenschutzerklärung.',
+    panelNote: 'Deine Auswahl wird 12 Monate auf diesem Gerät gespeichert. Du kannst sie jederzeit über „Cookie-Einstellungen“ in der Fußzeile ändern.',
     acceptAll: 'Alle akzeptieren',
     necessaryOnly: 'Nur notwendige',
     settings: 'Einstellungen',
@@ -41,7 +43,8 @@ export const CONSENT = {
 export const WIDGET = {
   en: {
     title: 'Steam wishlist widget',
-    text: 'Load the Steam widget (data is transferred to Valve/Steam). Your IP address and the address of this page reach Valve, and Steam may set cookies.',
+    text: 'The Steam widget is not loaded. If it is loaded, your IP address and the address of this page reach Valve, and Steam may set cookies.',
+    textJs: 'You can load it once with the button below, or allow external content in the cookie settings.',
     load: 'Load Steam widget',
     link: 'Or use the normal link: Wishlist on Steam',
     frameTitle: 'Steam wishlist widget for SpareForge',
@@ -52,7 +55,8 @@ export const WIDGET = {
   },
   de: {
     title: 'Steam-Wunschlisten-Widget',
-    text: 'Steam-Widget laden (Daten werden an Valve/Steam übertragen). Deine IP-Adresse und die Adresse dieser Seite gehen dabei an Valve, und Steam kann Cookies setzen.',
+    text: 'Das Steam-Widget ist nicht geladen. Wird es geladen, gehen deine IP-Adresse und die Adresse dieser Seite an Valve, und Steam kann Cookies setzen.',
+    textJs: 'Du kannst es mit dem Knopf unten einmalig laden oder externe Inhalte in den Cookie-Einstellungen erlauben.',
     load: 'Steam-Widget laden',
     link: 'Oder nutze den normalen Link: Auf die Steam-Wunschliste',
     frameTitle: 'Steam-Wunschlisten-Widget für SpareForge',

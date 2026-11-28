@@ -1,8 +1,8 @@
 // Consent state. Stored only after the visitor clicks a choice (localStorage `sf:consent`), never before.
 // Categories: "necessary" is always on and needs no entry; "steam" is the only optional one and starts off.
-// Bump CONSENT_VERSION whenever a new optional category is added, so everybody is asked again.
+// Bump CONSENT_VERSION whenever a new optional category is added or the banner texts change materially, so everybody is asked again.
 export const CONSENT_KEY = 'sf:consent';
-export const CONSENT_VERSION = 1;
+export const CONSENT_VERSION = 2;
 const MAX_AGE_MS = 365 * 24 * 60 * 60 * 1000; // 12 months
 
 export interface Consent { v: number; ts: string; steam: boolean }

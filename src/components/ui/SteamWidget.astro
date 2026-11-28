@@ -1,0 +1,42 @@
+---
+import { STEAM_WIDGET_URL, LINKS } from '../../site';
+import { WIDGET } from '../../i18n/consent';
+import { ROUTES, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = WIDGET[lang];
+const c = { newTab: lang === 'de' ? '(öffnet die Steam-Shopseite in einem neuen Tab)' : '(opens the Steam store page in a new tab)' };
+---
+<!-- Gated embed. The iframe URL lives only in data-src; src/scripts/consent.ts creates the iframe
+     after consent (global, or one click on this card). Without it, the page makes no request to Steam. -->
+<div class="c-steamw p-frame" data-steam-widget data-src={STEAM_WIDGET_URL} data-title={t.frameTitle}>
+  <div class="c-steamw__gate" data-steam-gate>
+    <h3 class="c-steamw__title">{t.title}</h3>
+    <p class="c-steamw__text">{t.text} <a href={ROUTES.privacy[lang]}>{t.privacy}</a></p>
+    <button class="p-btn p-btn--gold p-btn--sm" type="button" data-steam-load hidden>{t.load}</button>
+    <a class="c-steamw__link" href={LINKS.steam} target="_blank" rel="noopener">{t.link}<span class="u-sr"> {c.newTab}</span></a>
+  </div>
+  <div class="c-steamw__live" data-steam-live hidden>
+    <div class="c-steamw__frame" data-steam-frame tabindex="-1"></div>
+    <p class="c-steamw__note">
+      <span data-steam-note-global hidden>{t.allowed}</span>
+      <button class="c-steamw__btn" type="button" data-steam-remove hidden>{t.remove}</button>
+      <button class="c-steamw__btn" type="button" data-consent-open>{t.change}</button>
+    </p>
+  </div>
+</div>
+
+<style>
+  .c-steamw { background: var(--night-800); margin-top: var(--sp-7); max-width: 720px; margin-inline: auto; padding: var(--sp-2); }
+  .c-steamw__gate { display: grid; gap: var(--sp-3); justify-items: start; }
+  .c-steamw__title { font: 700 var(--fs-lg)/1.2 var(--font-display); color: var(--gold-100); }
+  .c-steamw__text { margin: 0; color: var(--muted); max-width: 60ch; }
+  .c-steamw__text a { color: var(--gold-100); }
+  .c-steamw__link { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold-100); }
+  .c-steamw__gate[hidden], .c-steamw__gate [hidden], .c-steamw__live[hidden] { display: none; }
+  .c-steamw__frame { overflow-x: auto; max-width: 100%; }
+  .c-steamw__frame :global(iframe) { display: block; border: 0; width: 646px; max-width: none; height: 190px; background: var(--ui-blue-900); }
+  .c-steamw__note { margin: var(--sp-3) 0 0; display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-4); align-items: center; color: var(--faint); font-size: var(--fs-sm); }
+  .c-steamw__note [hidden] { display: none; }
+  .c-steamw__btn { min-height: 44px; padding: 0; background: none; border: 0; color: var(--gold-100); text-decoration: underline; cursor: pointer; }
+</style>

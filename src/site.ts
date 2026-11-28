@@ -13,12 +13,9 @@ export const ADDRESS = {
 /** Date the legal texts were last revised. */
 export const UPDATED = '2026-11-28';
 
-// Web3Forms access key for the contact form. Web3Forms keys are public by design
-// (they sit in front-end HTML and only allow sending mail to the owner's inbox).
-// PUBLIC_WEB3FORMS_KEY overrides it at build time. Empty string = no form, mailto fallback.
-export const WEB3FORMS_KEY: string =
-  (import.meta.env.PUBLIC_WEB3FORMS_KEY as string | undefined) ?? 'c10fe6b1-1fac-4a64-97dd-e3e61a513469';
-export const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+/** Steam app id and the official store widget (iframe). The widget is never loaded without consent, see src/lib/consent.ts. */
+export const STEAM_APP_ID = '5626820';
+export const STEAM_WIDGET_URL = `https://store.steampowered.com/widget/${STEAM_APP_ID}/`;
 
 export const LINKS = {
   steam: 'https://store.steampowered.com/app/5626820', // Steam store page, status Coming Soon

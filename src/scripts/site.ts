@@ -1,6 +1,7 @@
 // Site-wide behaviour: mobile menu, scroll reveal, motion switch, alpha ribbon, current-section nav.
 // No framework. Everything degrades to plain links and visible content without JS.
 import { motionOk, setMotionPref } from '../lib/motion';
+import './consent';
 
 const root = document.documentElement;
 

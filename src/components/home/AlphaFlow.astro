@@ -1,12 +1,14 @@
 ---
 import SectionHead from '../ui/SectionHead.astro';
+import SteamWidget from '../ui/SteamWidget.astro';
+import { steamLive } from '../../data/features';
 import { HOME } from '../../i18n/home';
 import { BUILD } from '../../data/build';
 import { LINKS } from '../../site';
 import { UI, homeAnchor, type Lang } from '../../i18n';
 
-interface Props { lang: Lang; headingLevel?: 'h1' | 'h2'; showFaqLink?: boolean }
-const { lang, showFaqLink = true, headingLevel = 'h2' } = Astro.props;
+interface Props { lang: Lang; headingLevel?: 'h1' | 'h2'; showFaqLink?: boolean; widget?: boolean }
+const { lang, showFaqLink = true, headingLevel = 'h2', widget = false } = Astro.props;
 const t = HOME[lang].alpha;
 const c = UI[lang].common;
 const last = t.steps.length - 1;
@@ -42,6 +44,8 @@ const H = headingLevel === 'h1' ? 'h2' : 'h3';
         </li>
       ))}
     </ol>
+
+    {widget && steamLive() && <SteamWidget lang={lang} />}
 
     <div class="c-expect" data-reveal>
       <H class="c-expect__title">{t.expectTitle}</H>

@@ -5,6 +5,7 @@ import { LINKS } from '../../site';
 import { BUILD } from '../../data/build';
 import { UI, ROUTES, homeAnchor, type Lang, type RouteKey } from '../../i18n';
 import LangSwitch from './LangSwitch.astro';
+import { CONSENT } from '../../i18n/consent';
 
 interface Props { lang: Lang; route: RouteKey; alternates: { en: string; de: string } }
 const { lang, alternates } = Astro.props;
@@ -55,7 +56,10 @@ const motionLabel = lang === 'de'
       </nav>
       <nav class="c-foot__col" aria-label={t.legal}>
         <h2>{t.legal}</h2>
-        <ul>{legal.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        <ul>
+          {legal.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+          <li><button class="c-foot__link" type="button" data-consent-open>{CONSENT[lang].open}</button></li>
+        </ul>
       </nav>
     </div>
     <div class="l-container c-foot__bottom">
@@ -83,7 +87,9 @@ const motionLabel = lang === 'de'
   .c-foot__col h2 { font: 400 0.75rem/1 var(--font-chip); letter-spacing: 0.14em; text-transform: uppercase; color: var(--ember-300); margin-bottom: var(--sp-4); }
   .c-foot__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .c-foot__col a { display: inline-flex; align-items: center; min-height: 44px; padding-right: 8px; color: var(--muted); text-decoration: none; font-size: var(--fs-base); }
-  .c-foot__col a:hover { color: var(--gold-100); text-decoration: underline; }
+  .c-foot__col a:hover, .c-foot__link:hover { color: var(--gold-100); text-decoration: underline; }
+  .c-foot__link { display: none; align-items: center; align-items: center; min-height: 44px; padding: 0 8px 0 0; background: none; border: 0; cursor: pointer; color: var(--muted); font-size: var(--fs-base); }
+  :global(html.js) .c-foot__link { display: inline-flex; }
   .c-foot__bottom {
     margin-top: var(--sp-7); padding-top: var(--sp-5); box-shadow: 0 -2px 0 var(--night-700);
     display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-5);

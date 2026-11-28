@@ -6,7 +6,7 @@ const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
 ---
 <Prose lang="en" route="terms" title="Terms of Use · SpareForge" heading="Terms of Use" kicker="Legal" updated={updated} description="Terms for using spareforge.net and the SpareForge alpha.">
   <p class="note">English translation for convenience. The <a href={ROUTES.terms.de}>German Nutzungsbedingungen</a> are the binding version.</p>
-  <p>These terms apply to spareforge.net and to the game SpareForge, provided by {OPERATOR} (see the <a href={ROUTES.impressum.en}>legal notice</a>). By using the site or the game you agree to them.</p>
+  <p>These terms govern the use of spareforge.net and of the game SpareForge, provided by {OPERATOR} (see the <a href={ROUTES.impressum.en}>legal notice</a>).</p>
 
   <h2>1. The website</h2>
   <p>The site informs you about the game. Please do not misuse it, try to disrupt it, or access it in automated ways that put load on it. The contact form is for genuine requests only.</p>
@@ -14,6 +14,7 @@ const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
   <h2>2. Access through Steam</h2>
   <ul>
     <li>The game is distributed only through Steam. You can request playtest access on the Steam store page. There is no right to receive access.</li>
+    <li>Taking part in the playtest and applying as a tester is open from age 16. Younger people may take part only with the consent of their parents or legal guardians.</li>
     <li>The game is installed and updated through Steam; the terms of Steam (Valve) and Discord apply to their services.</li>
   </ul>
 
@@ -27,15 +28,15 @@ const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
   <h2>4. What you may do</h2>
   <ul>
     <li>Unless a separate licence says otherwise, you may play the game for personal, non-commercial use.</li>
-    <li>You may not resell, redistribute or reverse engineer the game or its assets.</li>
+    <li>You may not resell, redistribute or reverse engineer the game or its assets, except where the law allows it (§§ 69d, 69e German Copyright Act, UrhG).</li>
     <li>You may share screenshots and videos of the game, including on social media and in streams.</li>
   </ul>
 
   <h2>5. Content</h2>
-  <p>The text, pixel art, music and other assets on this site and in the game belong to {OPERATOR} unless marked otherwise.</p>
+  <p>Where rights exist in the text, graphics, music and other content of this site and the game, they lie with {OPERATOR}. Third-party components (for example the Godot Engine and fonts) are under their own licences.</p>
 
   <h2>6. Liability</h2>
-  <p>Access to the alpha playtest is free of charge through Steam on request; there is no right to receive access. For the main game, Steam's terms and the price shown on the Steam store at the time apply. We are liable for intent and gross negligence. Liability for injury to life, body or health and liability under the German Product Liability Act remain unaffected. Otherwise, liability for the free alpha playtest is excluded to the extent permitted by law.</p>
+  <p>Access to the alpha playtest is free of charge through Steam on request; there is no right to receive access. You buy the main game from Valve under the <a href="https://store.steampowered.com/subscriber_agreement/" rel="noopener">Steam Subscriber Agreement</a>; withdrawal and refunds follow its rules. The statutory provisions apply to the paid main game. We are liable for intent and gross negligence. Liability for injury to life, body or health and liability under the German Product Liability Act remain unaffected. Otherwise, liability for the free alpha playtest is excluded to the extent permitted by law.</p>
 
   <h2>7. Changes, law and contact</h2>
   <p>We may update these terms; the current version is always on this page. German law applies; mandatory consumer protection rules of your country of residence remain unaffected. Questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the <a href={ROUTES.contact.en}>contact form</a>.</p>

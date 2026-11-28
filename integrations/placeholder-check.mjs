@@ -9,6 +9,10 @@ const PLACEHOLDERS = [/\[OWNER TO PROVIDE[^\]]*\]/i, /FEHLT\s*\]/, /\[HAUSNUMMER
 // appear inside JSON-LD (`sameAs`), which is not a link a visitor can follow.
 const DOWNLOADS = [/href="[^"]+\.(zip|exe|pck|msi)"/i, /href="[^"]*itch\.io[^"]*"/i, /src="[^"]*itch\.io[^"]*"/i];
 
+// Nothing may reach Steam (or any iframe) without consent: the built HTML must contain no iframe and no
+// src/href/preload pointing at steampowered.com other than plain <a href> links. The widget URL only lives in data-src.
+const EMBEDS = [/<iframe\b/i, /\ssrc="https?:\/\/[^"]*steampowered[^"]*"/i, /<link\b[^>]*rel="(?:preload|prefetch|preconnect|dns-prefetch|modulepreload)"[^>]*steampowered/i, /<link\b[^>]*steampowered[^>]*rel="(?:preload|prefetch|preconnect|dns-prefetch|modulepreload)"/i];
+
 async function* htmlFiles(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const p = join(dir, entry.name);
@@ -26,7 +30,7 @@ export default function placeholderCheck() {
         const problems = [];
         for await (const file of htmlFiles(root)) {
           const html = await readFile(file, 'utf8');
-          for (const re of [...PLACEHOLDERS, ...DOWNLOADS]) {
+          for (const re of [...PLACEHOLDERS, ...DOWNLOADS, ...EMBEDS]) {
             const m = html.match(re);
             if (m) problems.push(`${file.slice(root.length)}: ${m[0]}`);
           }
@@ -34,7 +38,7 @@ export default function placeholderCheck() {
         if (problems.length) {
           throw new Error(`Release blocked, fix these first:\n  ${problems.join('\n  ')}`);
         }
-        logger.info('No owner placeholders and no download links in the build.');
+        logger.info('No owner placeholders, no download links and no pre-consent embeds in the build.');
       },
     },
   };

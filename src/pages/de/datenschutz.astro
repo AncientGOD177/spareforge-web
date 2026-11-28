@@ -19,10 +19,10 @@ const stand = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', 
 
   <h2>2. Auf einen Blick</h2>
   <ul>
-    <li>Die Website setzt <strong>keine Cookies</strong> und nutzt <strong>keine Analyse-, Tracking- oder Werbedienste</strong>.</li>
-    <li>Schriften, Bilder, Videos und Skripte liegen auf spareforge.net selbst. Beim Aufruf werden <strong>keine Inhalte von Drittanbietern</strong> geladen, auch keine Google Fonts.</li>
+    <li>Die Website setzt <strong>keine eigenen Cookies</strong> und nutzt <strong>keine Analyse-, Tracking- oder Werbedienste</strong>.</li>
+    <li>Schriften, Bilder, Videos und Skripte liegen auf spareforge.net selbst. Beim Aufruf werden <strong>keine Inhalte von Drittanbietern</strong> geladen, auch keine Google Fonts. Einzige Ausnahme ist das optionale Steam-Widget (Abschnitt 5), das erst nach deiner Zustimmung oder deinem Klick geladen wird.</li>
     <li>Videos werden erst geladen, wenn du auf „Abspielen“ klickst. Sie liegen ebenfalls auf spareforge.net, es gibt keine YouTube-Einbettung.</li>
-    <li>Ein Cookie-Banner ist deshalb nicht nötig.</li>
+    <li>Das Cookie-Banner fragt deshalb nur nach diesen optionalen externen Inhalten.</li>
   </ul>
 
   <h2>3. Hosting und Server-Logfiles (GitHub Pages)</h2>
@@ -34,59 +34,66 @@ const stand = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', 
     <li><strong>Speicherdauer:</strong> Die Logfiles werden von GitHub gespeichert. Wir haben keinen Zugriff darauf und können die Dauer nicht beeinflussen; sie richtet sich nach der Datenschutzerklärung von GitHub (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub General Privacy Statement</a>).</li>
   </ul>
 
-  <h2>4. Kontaktformular (Web3Forms)</h2>
-  <p>Für das <a href={ROUTES.contact.de}>Kontaktformular</a> nutzen wir den Dienst Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>), betrieben von Web3Creative, Kerala, Indien. Die Server von Web3Forms stehen nach Angaben des Anbieters in den USA (Region US-East). Wenn du das Formular absendest, schickt dein Browser deine Angaben direkt an Web3Forms, das sie per E-Mail an uns weiterleitet. Vorher findet keine Verbindung zu Web3Forms statt.</p>
-  <ul>
-    <li><strong>Daten:</strong> Name, E-Mail-Adresse, Betreff und Nachricht sowie die bei jeder Übertragung anfallenden technischen Daten (IP-Adresse, Zeitpunkt, Browserkennung).</li>
-    <li><strong>Zweck:</strong> Deine Anfrage bearbeiten und beantworten.</li>
-    <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO, soweit deine Anfrage auf einen Vertrag oder vorvertragliche Maßnahmen zielt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse, Anfragen zu beantworten).</li>
-    <li><strong>Drittlandübermittlung:</strong> Deine Angaben werden dabei nach Indien (Sitz des Anbieters) und in die USA (Server) übermittelt. Für diese Übermittlung besteht kein Angemessenheitsbeschluss der EU-Kommission, und Web3Forms nennt keine Zertifizierung nach dem EU-US Data Privacy Framework. Die Übermittlung erfolgt, weil du deine Nachricht ausdrücklich über das Formular an uns senden möchtest (Art. 49 Abs. 1 lit. b DSGVO). Wenn du das nicht möchtest, schreib uns stattdessen direkt eine E-Mail.</li>
-    <li><strong>Speicherdauer:</strong> Web3Forms speichert Formulareinsendungen nach eigenen Angaben nicht, sondern leitet sie nur weiter; Server-Logs mit technischen Daten werden dort etwa alle zwei Monate gelöscht. Wir löschen deine Nachricht, sobald deine Anfrage erledigt ist, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</li>
-    <li>Das Formular enthält ein unsichtbares Feld gegen Spam-Bots. Es speichert nichts auf deinem Gerät.</li>
-  </ul>
+  <h2>4. Kontakt per E-Mail</h2>
+  <p>Wenn du uns eine E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse und den Inhalt deiner Nachricht, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO. Unser Postfach liegt bei Gmail, Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; dabei kann eine Übermittlung in die USA stattfinden, die Google auf das EU-US Data Privacy Framework stützt. Auch E-Mails löschen wir, sobald die Anfrage erledigt ist und keine Aufbewahrungspflichten bestehen.</p>
 
-  <h2>5. Kontakt per E-Mail</h2>
-  <p>Wenn du uns eine E-Mail schreibst, verarbeiten wir deine E-Mail-Adresse und den Inhalt deiner Nachricht, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO. Unser Postfach liegt bei Gmail, Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland; dabei kann eine Übermittlung in die USA stattfinden, die Google auf das EU-US Data Privacy Framework stützt. Auch E-Mails löschen wir, sobald die Anfrage erledigt ist und keine Aufbewahrungspflichten bestehen. Das gilt ebenso für Nachrichten, die über das Kontaktformular bei uns eingehen.</p>
+  <h2>5. Cookies, lokaler Speicher und externe Inhalte</h2>
+  <p>Die Website setzt selbst keine Cookies und lädt standardmäßig nichts von Drittanbietern. Gespeichert oder geladen werden kann nur Folgendes.</p>
 
-  <h2>6. Lokaler Speicher (localStorage), keine Cookies</h2>
+  <h3>Unbedingt erforderlich: lokaler Speicher (localStorage) auf deinem Gerät</h3>
   <p>Die Website speichert nur dann etwas auf deinem Gerät, wenn du selbst eine Einstellung wählst. Bis dahin bleibt der Speicher leer.</p>
   <div class="table-wrap">
     <table>
       <thead><tr><th>Schlüssel</th><th>Wann</th><th>Inhalt und Zweck</th></tr></thead>
       <tbody>
+        <tr><td><code>sf:consent</code></td><td>Du wählst im Cookie-Banner oder in den „Cookie-Einstellungen“ eine Option.</td><td>Deine Wahl zu externen Inhalten (ja oder nein), das Datum und die Version des Banners. Nach 12 Monaten gilt der Eintrag als abgelaufen, und das Banner fragt erneut.</td></tr>
         <tr><td><code>sf:motion</code></td><td>Du nutzt den Schalter „Bewegung reduzieren“ in der Fußzeile.</td><td><code>reduce</code> oder <code>full</code>: merkt sich, ob Videos, Funken und Einblendungen laufen sollen.</td></tr>
         <tr><td><code>sf:ribbon</code></td><td>Du blendest den Alpha-Hinweis oben aus.</td><td>Die Versionsnummer, damit der Hinweis bis zum nächsten Build ausgeblendet bleibt.</td></tr>
       </tbody>
     </table>
   </div>
-  <p>Diese Einträge werden nur auf deinem Gerät gespeichert und nicht an uns übertragen. Das Speichern ist für den von dir ausdrücklich gewünschten Dienst unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Die Einträge bleiben, bis du sie in deinem Browser löschst.</p>
+  <p>Diese Einträge werden nur auf deinem Gerät gespeichert und nicht an uns übertragen. Das Speichern ist für die von dir ausdrücklich gewünschte Funktion unbedingt erforderlich, etwa um deine Einwilligungsentscheidung zu merken (§ 25 Abs. 2 Nr. 2 TDDDG). Die Einträge bleiben, bis du sie in deinem Browser löschst oder, bei <code>sf:consent</code>, bis sie ablaufen.</p>
 
-  <h2>7. Links zu anderen Diensten</h2>
-  <p>Wir verlinken auf Steam (Valve Corporation), Discord, TikTok, Instagram, YouTube und die Website der Godot Engine. Das sind einfache Links, keine Einbettungen: Erst wenn du einen Link anklickst, verbindet sich dein Browser mit dem jeweiligen Anbieter, der dann nach seiner eigenen Datenschutzerklärung verantwortlich ist. Auf unseren Profilen dort sehen wir nur, was jedes Konto sieht, zum Beispiel Aufrufzahlen.</p>
-
-  <h2>8. Discord-Server, Bot und Alpha-Tester-Bewerbung</h2>
-  <p>Unsere Community läuft auf einem Discord-Server. Plattformanbieter ist die Discord Inc., 444 De Haro Street, Suite 200, San Francisco, CA 94107, USA; für alles, was auf Discord selbst passiert, gilt die <a href="https://discord.com/privacy" rel="noopener">Datenschutzerklärung von Discord</a>. Wenn du dich mit <code>/apply</code> oder „Tester werden“ bewirbst, sehen die Server-Admins deinen Discord-Namen und deine Bewerbung. Wirst du angenommen, gibt dir der Bot die Tester-Rolle und schickt dir eine Direktnachricht mit Anleitung: Den Playtest-Zugang fragst du selbst auf der Steam-Shopseite an, und wir lassen dich von dort aus herein. Der Bot verschickt oder vergibt keine Download-Keys.</p>
-  <p>Der Bot speichert nur das Nötige, jeweils verknüpft mit der Discord-Nutzer-ID: Tester-Bewerbungen (die Formularantworten wie Name bzw. Nickname, PC-Daten, wöchentlicher Testzeitraum, Erfahrung und Motivation sowie Status und Review-Notiz), Verwarnungen und Moderationsaktionen sowie Bug-, Vorschlags- und Ticket-Einträge. Ticket-Transkripte werden in einem Team-Kanal veröffentlicht und an die Person gesendet, die das Ticket geöffnet hat (jeweils auf Discord). Abgelehnte Bewerbungen werden 90 Tage nach der Prüfung automatisch gelöscht. Bewerbungen ausgetretener Mitglieder werden 30 Tage nach dem Austritt gelöscht. Früher wurden angenommenen Testern persönliche itch.io-Keys zugewiesen; neue Keys werden nicht mehr vergeben, und ein eventuell noch gespeicherter solcher Key wird bei einer Löschung widerrufen und von der Person gelöst. Jeder kann mit <code>/privacy export</code> seine Daten abrufen und mit <code>/privacy request-delete</code> die Löschung beantragen. Bei einer Löschung werden Bewerbungen und Verwarnungen gelöscht, ein eventuell noch vorhandener alter Key widerrufen, Mod-Aktionen, Bugs, Vorschläge und Tickets anonymisiert. Backups behalten die neuesten 7 Kopien; gelöschte Daten verschwinden daraus mit der Rotation. Nachrichten, die Nutzer selbst auf Discord geschrieben haben, unterliegen Discord.</p>
+  <h3>Optional: externe Inhalte (Steam-Widget)</h3>
+  <p>Auf der Seite <a href={ROUTES.alpha.de}>Steam und Playtest</a> bieten wir ein optionales Steam-Wunschlisten-Widget an, das von <code>store.steampowered.com</code> eingebettet wird. <strong>Solange du nicht zustimmst, wird nichts geladen und nichts an Valve übertragen</strong>: Die Seite zeigt dann nur einen Platzhalter und den normalen Link zur Steam-Shopseite. Das Widget wird nur geladen, wenn du im Cookie-Banner „Externe Inhalte (Steam)“ erlaubst oder auf dem Platzhalter „Steam-Widget laden“ klickst (dann wird es einmalig für den aktuellen Seitenaufruf geladen, und es wird nichts gespeichert).</p>
   <ul>
-    <li><strong>Zweck:</strong> Auswahl der Alpha-Tester, Zugangsanleitung sowie Moderation und Support auf dem Server.</li>
+    <li><strong>Empfänger:</strong> Valve Corporation, USA (Betreiber von Steam). Beim Laden verbindet sich dein Browser mit den Servern von Valve. Valve erhält mindestens deine IP-Adresse, die technischen Daten der Anfrage und die Adresse der Seite, die das Widget einbindet. Valve kann außerdem Cookies oder ähnliche Kennungen auf deinem Gerät setzen oder auslesen und den Aufruf deinem Steam-Konto zuordnen, wenn du in diesem Browser bei Steam angemeldet bist. Was Valve mit diesen Daten macht, steht in der <a href="https://store.steampowered.com/privacy_agreement/" rel="noopener">Datenschutzerklärung von Steam</a>. Wir erhalten vom Widget keine personenbezogenen Daten.</li>
+    <li><strong>Rechtsgrundlage:</strong> deine Einwilligung, § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO.</li>
+    <li><strong>Drittland:</strong> Valve hat seinen Sitz in den USA, daher können Daten dorthin übermittelt werden. Auf welche Garantien sich Valve stützt, steht in der Datenschutzerklärung von Steam.</li>
+    <li><strong>Widerruf:</strong> jederzeit mit Wirkung für die Zukunft über „Cookie-Einstellungen“ in der Fußzeile. Das Widget wird dann von der Seite entfernt. Cookies, die Valve bereits gesetzt hat, kannst du in den Einstellungen deines Browsers löschen.</li>
+    <li>Die Einwilligung ist freiwillig. Ohne sie entsteht dir kein Nachteil: Der normale Steam-Link bleibt verfügbar.</li>
+  </ul>
+
+  <h2>6. Links zu anderen Diensten</h2>
+  <p>Wir verlinken auf Steam (Valve Corporation), Discord, TikTok, Instagram, YouTube und die Website der Godot Engine. Das sind einfache Links, keine Einbettungen: Erst wenn du einen Link anklickst, verbindet sich dein Browser mit dem jeweiligen Anbieter, der dann nach seiner eigenen Datenschutzerklärung verantwortlich ist.</p>
+  <h3>Unsere Profile auf Instagram, TikTok und YouTube</h3>
+  <p>Wir betreiben Profile auf Instagram (Meta Platforms Ireland Limited), TikTok (TikTok Technology Limited) und YouTube (Google Ireland Limited). Wenn du ein Profil besuchst oder damit interagierst, verarbeitet die Plattform deine Daten nach ihrer eigenen Datenschutzerklärung. Die Plattformen bieten eigene Statistikfunktionen an; nach unserem Kenntnisstand sehen wir nur aggregierte Zahlen wie Reichweite oder Aufrufe. Je nach Plattform können der Anbieter und wir für Teile dieser Verarbeitung gemeinsam verantwortlich sein. Unser Interesse ist, über das Spiel zu informieren und mit der Community zu kommunizieren (Art. 6 Abs. 1 lit. f DSGVO). Deine Rechte kannst du direkt bei der Plattform geltend machen; wie, steht in deren Datenschutzerklärung.</p>
+
+  <h2>7. Discord-Server, Bot und Alpha-Tester-Bewerbung</h2>
+  <p>Unsere Community läuft auf einem Discord-Server. Plattformanbieter ist die Discord Inc., 444 De Haro Street, Suite 200, San Francisco, CA 94107, USA; für alles, was auf Discord selbst passiert, gilt die <a href="https://discord.com/privacy" rel="noopener">Datenschutzerklärung von Discord</a>. Die Discord Inc. hat ihren Sitz in den USA; die Übermittlung außerhalb des EWR stützt sich nach Angaben von Discord auf geeignete Garantien (z. B. das EU-US Data Privacy Framework bzw. Standardvertragsklauseln). Einzelheiten stehen in der Datenschutzerklärung von Discord. Wenn du dich mit <code>/apply</code> oder „Tester werden“ bewirbst, sehen die Server-Admins deinen Discord-Namen und deine Bewerbung. Wirst du angenommen, gibt dir der Bot die Tester-Rolle und schickt dir eine Direktnachricht mit Anleitung: Den Playtest-Zugang fragst du selbst auf der Steam-Shopseite an, und wir lassen dich von dort aus herein. Der Bot verschickt oder vergibt keine Download-Keys.</p>
+  <p>Der Bot speichert nur das Nötige, jeweils verknüpft mit der Discord-Nutzer-ID: Tester-Bewerbungen (die Formularantworten wie Name bzw. Nickname, PC-Daten, wöchentlicher Testzeitraum, Erfahrung und Motivation sowie Status und Review-Notiz), Verwarnungen und Moderationsaktionen sowie Bug-, Vorschlags- und Ticket-Einträge. Ticket-Transkripte werden in einem Team-Kanal veröffentlicht und an die Person gesendet, die das Ticket geöffnet hat (jeweils auf Discord). Abgelehnte Bewerbungen werden 90 Tage nach der Prüfung automatisch gelöscht. Bewerbungen ausgetretener Mitglieder werden 30 Tage nach dem Austritt gelöscht. Früher wurden angenommenen Testern persönliche itch.io-Keys zugewiesen; neue Keys werden nicht mehr vergeben, und ein eventuell noch gespeicherter solcher Key wird bei einer Löschung widerrufen und von der Person gelöst. Jeder kann mit <code>/privacy export</code> seine Daten abrufen und mit <code>/privacy request-delete</code> die Löschung beantragen. Bei einer Löschung werden Bewerbungen und Verwarnungen gelöscht, ein eventuell noch vorhandener alter Key widerrufen, Mod-Aktionen, Bugs, Vorschläge und Tickets anonymisiert; Einträge im unten beschriebenen Team-Protokoll erfasst dieser Befehl nicht. Backups behalten die neuesten 7 Kopien; gelöschte Daten verschwinden daraus mit der Rotation. Nachrichten, die Nutzer selbst auf Discord geschrieben haben, unterliegen Discord.</p>
+  <p>Der Bot führt außerdem ein Protokoll in einem Discord-Kanal, den nur das Team sehen kann. Darin stehen Beitritte und Austritte, Rollen- und Nickname-Änderungen, das Ende von Timeouts, Sperren und Entsperrungen sowie bearbeitete, gelöschte und massenhaft gelöschte Nachrichten samt Inhalt, jeweils mit Discord-Name und Nutzer-ID, außerdem Moderationsaktionen, einschließlich des Inhalts von Nachrichten, die der automatische Spam-Filter entfernt hat. Zweck ist die Nachvollziehbarkeit von Regelverstößen und der Schutz der Community; Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Diese Protokolleinträge werden nach 30 Tagen gelöscht. Wenn du möchtest, dass Einträge über dich früher entfernt werden, schreib an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; wir wägen deinen Wunsch dann gegen den Zweck des Protokolls ab.</p>
+  <ul>
+    <li><strong>Zweck:</strong> Auswahl der Alpha-Tester, Zugangsanleitung sowie Moderation, Nachvollziehbarkeit von Regelverstößen und Support auf dem Server.</li>
     <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (du möchtest am Alpha-Test teilnehmen) und Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse an einer sicheren, moderierten Community und an der Bearbeitung von Fehlermeldungen).</li>
     <li><strong>Speicherort:</strong> eine SQLite-Datenbank auf der eigenen Hardware des Betreibers, mit 7 rotierenden Sicherungskopien. Empfänger ist nur Discord als Plattform, über die der Bot arbeitet; eine sonstige Weitergabe an Dritte findet nicht statt.</li>
-    <li><strong>Speicherdauer:</strong> abgelehnte Bewerbungen 90 Tage nach der Prüfung, Bewerbungen ausgetretener Mitglieder 30 Tage nach dem Austritt, im Übrigen bis zur Löschung auf Antrag; aus den Backups verschwinden gelöschte Daten mit der Rotation der 7 Kopien.</li>
-    <li><strong>Auskunft und Löschung:</strong> mit <code>/privacy export</code> und <code>/privacy request-delete</code> auf dem Server oder jederzeit über das <a href={ROUTES.contact.de}>Kontaktformular</a> bzw. per E-Mail an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
+    <li><strong>Speicherdauer:</strong> abgelehnte Bewerbungen 90 Tage nach der Prüfung, Bewerbungen ausgetretener Mitglieder 30 Tage nach dem Austritt, im Übrigen bis zur Löschung auf Antrag; aus den Backups verschwinden gelöschte Daten mit der Rotation der 7 Kopien; Einträge im Team-Protokoll 30 Tage nach dem Eintrag.</li>
+    <li><strong>Auskunft und Löschung:</strong> mit <code>/privacy export</code> und <code>/privacy request-delete</code> auf dem Server oder jederzeit per E-Mail an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
     <li>Die Steam-Shopseite wird von der Valve Corporation (USA) betrieben. Wenn du sie öffnest, das Spiel auf die Wunschliste setzt oder Playtest-Zugang anfragst, gilt die <a href="https://store.steampowered.com/privacy_agreement/" rel="noopener">Datenschutzerklärung von Steam</a>. Deine Steam-Kontodaten erhalten wir nicht.</li>
   </ul>
 
-  <h2>9. Das Spiel</h2>
+  <h2>8. Das Spiel</h2>
   <ul>
-    <li>SpareForge ist ein Einzelspieler-Spiel mit LAN-Koop und braucht kein Konto.</li>
+    <li>SpareForge ist ein Einzelspieler-Spiel mit LAN-Koop und braucht kein eigenes SpareForge-Konto; um es über Steam zu spielen, ist ein Steam-Konto nötig.</li>
     <li>Spielstände bleiben auf deinem Computer. Das Spiel sendet sie nicht an uns.</li>
     <li>Der LAN-Koop verbindet Computer in deinem eigenen Netzwerk. Der Datenverkehr läuft nicht über unsere Server.</li>
-    <li>Das Spiel wird über Steam installiert und aktualisiert; dabei gilt die Datenschutzerklärung von Steam.</li>
+    <li>Das Spiel wird über Steam installiert und aktualisiert und nutzt Steamworks-Dienste von Valve. Für die Daten, die Steam in diesem Zusammenhang verarbeitet, gilt die Datenschutzerklärung von Steam.</li>
   </ul>
   <p>Sobald das Spiel Online-Funktionen bekommt, wird diese Erklärung vorher ergänzt.</p>
 
-  <h2>10. Deine Rechte</h2>
+  <h2>9. Deine Rechte</h2>
   <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3). Schreib dazu einfach an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+  <p class="note"><strong>Widerspruchsrecht (Art. 21 DSGVO): Soweit wir deine Daten auf Grundlage unseres berechtigten Interesses verarbeiten (Art. 6 Abs. 1 lit. f DSGVO), kannst du jederzeit aus Gründen, die sich aus deiner besonderen Situation ergeben, Widerspruch einlegen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die deine Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen. Eine E-Mail an {CONTACT_EMAIL} genügt.</strong></p>
   <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO). Für uns zuständig ist:</p>
   <address>
     Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen<br />
@@ -94,10 +101,11 @@ const stand = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', 
     40213 Düsseldorf
   </address>
 
-  <h2>11. Pflicht zur Bereitstellung, automatisierte Entscheidungen</h2>
-  <p>Du bist nicht verpflichtet, uns Daten zu geben. Ohne die technischen Verbindungsdaten lässt sich die Website aber nicht ausliefern, und ohne Kontaktangaben können wir nicht antworten. Eine automatisierte Entscheidungsfindung oder Profilbildung findet nicht statt.</p>
+  <h2>10. Pflicht zur Bereitstellung, automatisierte Moderation</h2>
+  <p>Du bist nicht verpflichtet, uns Daten zu geben. Ohne die technischen Verbindungsdaten lässt sich die Website aber nicht ausliefern, und ohne Kontaktangaben können wir nicht antworten.</p>
+  <p>Auf unserem Discord-Server prüft der Bot Nachrichten automatisch auf Spam (etwa Einladungslinks, nicht erlaubte Links, Massen-Erwähnungen, übermäßige Großschreibung oder Emojis) und auf Flooding (viele oder wiederholte Nachrichten in kurzer Zeit). Er löscht solche Nachrichten und kann bei Flooding einen kurzen Timeout setzen. Ab einer bestimmten Zahl von Verwarnungen, die das Team oder, sofern aktiviert, der Bot selbst vergibt, folgen automatisch ein Timeout bzw. ein Kick. Der Raid-Schutz prüft beim Beitritt das Alter des Kontos; junge Konten werden für das Team markiert und können je nach Einstellung einen Timeout oder Kick erhalten. Jede dieser Maßnahmen kann auf Wunsch von einem Menschen überprüft werden, über ein Ticket auf dem Server oder per E-Mail an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Darüber hinaus findet keine automatisierte Entscheidungsfindung oder Profilbildung statt.</p>
 
-  <h2>12. Änderungen</h2>
+  <h2>11. Änderungen</h2>
   <p>Wenn sich die Website oder das Spiel ändert, passen wir diese Erklärung an. Es gilt die jeweils hier veröffentlichte Fassung mit dem oben genannten Stand.</p>
 
   <p class="note">English version: <a href={ROUTES.privacy.en}>Privacy policy</a>.</p>

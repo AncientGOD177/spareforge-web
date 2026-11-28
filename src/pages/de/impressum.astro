@@ -1,6 +1,6 @@
 ---
 import Prose from '../../layouts/Prose.astro';
-import { NAME, ADDRESS, CONTACT_EMAIL } from '../../site';
+import { NAME, ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from '../../site';
 import { ROUTES } from '../../i18n';
 ---
 <Prose lang="de" route="impressum" title="Impressum · SpareForge" heading="Impressum" kicker="Rechtliches" description="Impressum von spareforge.net nach § 5 DDG und § 18 Abs. 2 MStV.">
@@ -14,7 +14,8 @@ import { ROUTES } from '../../i18n';
 
   <h2>Kontakt</h2>
   <p>E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><br />
-  Kontaktformular: <a href={ROUTES.contact.de}>spareforge.net/de/kontakt</a></p>
+  Telefon: <a href={CONTACT_PHONE_TEL}>{CONTACT_PHONE}</a><br />
+  Zusätzlich erreichst du uns über das Kontaktformular: <a href={ROUTES.contact.de}>spareforge.net/de/kontakt</a></p>
 
   <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
   <p>{NAME}, Anschrift wie oben.</p>

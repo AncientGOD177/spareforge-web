@@ -3,6 +3,9 @@
 export const OPERATOR = 'Ibrahim Ibrahim';
 export const NAME = 'Ibrahim Ibrahim';
 export const CONTACT_EMAIL = 'spareforge.dev@gmail.com';
+/** Owner's phone number, shown in the Impressum only (never in footer, JSON-LD, meta or other pages). */
+export const CONTACT_PHONE = '+49 177 7829810';
+export const CONTACT_PHONE_TEL = 'tel:+491777829810';
 export const COUNTRY = { en: 'Germany', de: 'Deutschland' } as const;
 export const ADDRESS = {
   street: 'Scherfeder Straße 18',

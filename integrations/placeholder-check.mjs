@@ -16,7 +16,7 @@ const EMBEDS = [/<iframe\b/i, /\ssrc="https?:\/\/[^"]*steampowered[^"]*"/i, /<li
 // The contact form talks to web3forms only via fetch after explicit consent. No connection may be prepared or opened by the
 // HTML itself: no preload/prefetch/preconnect link and no external script from web3forms. The endpoint may appear as plain
 // text (data-endpoint, CSP connect-src).
-const FORM_EMBEDS = [/<link\b[^>]*web3forms[^>]*>/i, /<script\b[^>]*\ssrc="[^"]*web3forms[^"]*"/i];
+const FORM_EMBEDS = [/<link\b[^>]*web3forms[^>]*>/i, /<script\b[^>]*\ssrc="[^"]*web3forms[^"]*"/i, /<form\b[^>]*\saction="[^"]*web3forms[^"]*"/i, /<(?:img|iframe)\b[^>]*\ssrc="[^"]*web3forms[^"]*"/i];
 
 async function* htmlFiles(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {

@@ -1,9 +1,11 @@
 ---
 import Prose from '../layouts/Prose.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { LINKS, CONTACT_EMAIL } from '../site';
 ---
-<Prose lang="en" route="contact" title="Contact · SpareForge" heading="Contact" kicker="Get in touch" description="Contact SpareForge by email.">
-  <p>Questions about the game, press requests or anything legal: write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. The fastest place for bug reports is the Discord server.</p>
+<Prose lang="en" route="contact" title="Contact · SpareForge" heading="Contact" kicker="Get in touch" description="Contact SpareForge by form or email.">
+  <p>Questions about the game, press requests or anything legal: use the form or write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. The fastest place for bug reports is the Discord server.</p>
+  <ContactForm lang="en" />
   <aside slot="aside" class="c-aside">
     <h2>Bugs and feedback</h2>
     <p>Bug reports and feedback are handled on Discord, where the whole tester group can see and confirm issues.</p>

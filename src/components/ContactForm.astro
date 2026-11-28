@@ -1,0 +1,195 @@
+---
+import { WEB3FORMS_KEY, WEB3FORMS_ENDPOINT, CONTACT_EMAIL } from '../site';
+import { ROUTES, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const de = lang === 'de';
+const t = de
+  ? {
+      name: 'Name', email: 'E-Mail', subject: 'Betreff', message: 'Nachricht', send: 'Nachricht senden', sending: 'Wird gesendet …',
+      topics: ['Frage zum Spiel', 'Fehlermeldung', 'Presse', 'Rechtliches / Datenschutz', 'Sonstiges'],
+      required: 'Pflichtfeld',
+      consent: 'Ich willige ausdrücklich ein, dass meine Angaben (Name, E-Mail-Adresse, Betreff, Nachricht) zur Bearbeitung meiner Anfrage über den Dienst Web3Forms an den Betreiber dieser Website übermittelt werden. Der Anbieter sitzt außerhalb der EU (Indien, Server voraussichtlich in den USA). Dort besteht möglicherweise kein dem EU-Recht vergleichbares Datenschutzniveau, und Behörden können unter Umständen auf die Daten zugreifen. Ich kann diese Einwilligung jederzeit mit Wirkung für die Zukunft per E-Mail widerrufen.',
+      consentMore: 'Mehr dazu in der', privacyLink: 'Datenschutzerklärung',
+      errConsent: 'Ohne deine Einwilligung können wir die Nachricht nicht über das Formular senden. Schreib uns alternativ per E-Mail.',
+      ok: 'Danke! Deine Nachricht ist angekommen. Wir melden uns per E-Mail.',
+      fail: 'Das hat nicht geklappt. Bitte schreib uns direkt an', invalid: 'Bitte prüfe die markierten Felder.',
+      errName: 'Bitte gib deinen Namen an.', errEmail: 'Bitte gib eine gültige E-Mail-Adresse an.', errMsg: 'Bitte schreib mindestens 10 Zeichen.',
+      fallbackTitle: 'Schreib uns eine E-Mail', fallbackText: 'Das Kontaktformular ist gerade nicht verfügbar. Du erreichst uns direkt per E-Mail:',
+      or: 'Alternativ per E-Mail:', bot: 'Nicht ausfüllen',
+      noscript: 'Das Kontaktformular braucht JavaScript. Ohne JavaScript wird nichts gesendet. Du erreichst uns direkt per E-Mail:',
+    }
+  : {
+      name: 'Name', email: 'Email', subject: 'Subject', message: 'Message', send: 'Send message', sending: 'Sending …',
+      topics: ['Question about the game', 'Bug report', 'Press', 'Legal / privacy', 'Something else'],
+      required: 'required',
+      consent: 'I expressly consent to my details (name, email address, subject, message) being transmitted to the operator of this website through the Web3Forms service in order to handle my request. The provider is based outside the EU (India, servers presumably in the USA). The level of data protection there may not be comparable to EU law, and authorities may be able to access the data. I can withdraw this consent at any time with effect for the future by email.',
+      consentMore: 'Details in the', privacyLink: 'privacy policy',
+      errConsent: 'Without your consent we cannot send the message through the form. Please write to us by email instead.',
+      ok: 'Thanks! Your message has arrived. We will reply by email.',
+      fail: 'That did not work. Please write to us directly at', invalid: 'Please check the marked fields.',
+      errName: 'Please enter your name.', errEmail: 'Please enter a valid email address.', errMsg: 'Please write at least 10 characters.',
+      fallbackTitle: 'Write us an email', fallbackText: 'The contact form is not available right now. You can reach us directly by email:',
+      or: 'Alternatively by email:', bot: 'Leave this empty',
+      noscript: 'The contact form needs JavaScript. Without JavaScript nothing is sent. You can reach us directly by email:',
+    };
+const hasKey = WEB3FORMS_KEY.trim().length > 0;
+const privacyHref = `${ROUTES.privacy[lang]}#contact-form`;
+---
+{hasKey ? (
+  <div class="c-formwrap">
+    <noscript><p class="c-form__noscript">{t.noscript} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p></noscript>
+    <!-- No action attribute: nothing is ever posted natively. The form stays hidden until the script runs, and it only
+         talks to the endpoint (data-endpoint) via fetch after the consent box is ticked and the visitor presses submit. -->
+    <form class="c-form" hidden novalidate data-contact data-endpoint={WEB3FORMS_ENDPOINT}>
+      <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+      <input type="hidden" name="from_name" value="spareforge.net" />
+      <!-- Honeypot: real visitors never see or fill this; Web3Forms drops submissions where it is checked. -->
+      <div class="c-form__hp" aria-hidden="true">
+        <label>{t.bot}<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <div class="c-form__row">
+        <div class="c-field">
+          <label for="cf-name">{t.name} <span class="c-field__req">({t.required})</span></label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-err" />
+          <p class="c-field__err" id="cf-name-err" data-err={t.errName}></p>
+        </div>
+        <div class="c-field">
+          <label for="cf-email">{t.email} <span class="c-field__req">({t.required})</span></label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="cf-email-err" />
+          <p class="c-field__err" id="cf-email-err" data-err={t.errEmail}></p>
+        </div>
+      </div>
+      <div class="c-field">
+        <label for="cf-subject">{t.subject}</label>
+        <select id="cf-subject" name="subject">
+          {t.topics.map((o) => <option value={`SpareForge: ${o}`}>{o}</option>)}
+        </select>
+      </div>
+      <div class="c-field">
+        <label for="cf-message">{t.message} <span class="c-field__req">({t.required})</span></label>
+        <textarea id="cf-message" name="message" rows="7" required minlength="10" maxlength="5000" aria-describedby="cf-message-err"></textarea>
+        <p class="c-field__err" id="cf-message-err" data-err={t.errMsg}></p>
+      </div>
+      <div class="c-field c-field--consent">
+        <div class="c-consentbox">
+          <input id="cf-consent" type="checkbox" required aria-describedby="cf-consent-err" />
+          <label for="cf-consent" id="cf-consent-text">{t.consent} <span class="c-field__req">({t.required})</span></label>
+        </div>
+        <p class="c-form__privacy">{t.consentMore} <a href={privacyHref}>{t.privacyLink}</a>.</p>
+        <p class="c-field__err" id="cf-consent-err" data-err={t.errConsent}></p>
+      </div>
+      <div class="c-form__actions">
+        <button class="p-btn p-btn--gold" type="submit" data-label={t.send} data-sending={t.sending}>{t.send}</button>
+        <p class="c-form__alt">{t.or} <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+      </div>
+      <p class="c-form__status" role="status" aria-live="polite" data-status data-ok={t.ok} data-fail={`${t.fail} ${CONTACT_EMAIL}.`} data-invalid={t.invalid}></p>
+    </form>
+  </div>
+) : (
+  <div class="c-form c-form--fallback" data-contact-fallback>
+    <h2 class="c-form__fb-title">{t.fallbackTitle}</h2>
+    <p>{t.fallbackText}</p>
+    <a class="p-btn p-btn--gold" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+  </div>
+)}
+
+<style>
+  .c-formwrap { display: grid; gap: var(--sp-4); }
+  .c-form { display: grid; gap: var(--sp-5); padding: var(--sp-6); background: var(--night-800); box-shadow: 0 0 0 2px var(--ink), 0 0 0 4px var(--gold-600), 0 0 0 6px var(--ink); }
+  .c-form[hidden] { display: none; }
+  .c-form__row { display: grid; gap: var(--sp-5); }
+  @media (min-width: 40rem) { .c-form__row { grid-template-columns: 1fr 1fr; } }
+  .c-field { display: grid; gap: 8px; }
+  .c-field label { font: 700 1rem/1.2 var(--font-display); color: var(--gold-100); }
+  .c-field__req { font: 400 0.75rem/1 var(--font-chip); color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; }
+  .c-field input:not([type='checkbox']), .c-field select, .c-field textarea {
+    width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 1rem; color: var(--text);
+    background: var(--night-950); border: 0; border-radius: 0;
+    box-shadow: inset 0 0 0 2px var(--faint), 0 0 0 2px var(--ink);
+    transition: box-shadow var(--t-micro) var(--ease-out);
+  }
+  .c-field textarea { resize: vertical; min-height: 160px; }
+  .c-field input:not([type='checkbox']):focus-visible, .c-field select:focus-visible, .c-field textarea:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--gold-300), 0 0 0 2px var(--ink), 0 0 0 5px rgb(255 201 60 / 0.25); }
+  .c-field [aria-invalid='true'] { box-shadow: inset 0 0 0 2px var(--alpha-500), 0 0 0 2px var(--ink); }
+  .c-field__err { margin: 0; min-height: 1.2em; color: var(--ember-300); font-size: var(--fs-sm); }
+  .c-field__err:empty { min-height: 0; }
+  .c-consentbox { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-3); align-items: start; }
+  .c-consentbox input { width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--gold-300); }
+  .c-consentbox input:focus-visible { outline: 3px solid var(--gold-300); outline-offset: 3px; }
+  .c-consentbox input[aria-invalid='true'] { outline: 2px solid var(--alpha-500); outline-offset: 2px; }
+  .c-consentbox label { font: 400 var(--fs-sm)/1.5 var(--font-body, inherit); color: var(--text); cursor: pointer; }
+  .c-form__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .c-form__privacy { margin: 0; color: var(--muted); font-size: var(--fs-sm); }
+  .c-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-5); }
+  .c-form__alt { margin: 0; color: var(--muted); }
+  .c-form__noscript { margin: 0; color: var(--text); }
+  .c-form__status { margin: 0; font-weight: 700; }
+  .c-form__status.is-ok { color: var(--refine-10c); }
+  .c-form__status.is-err { color: var(--ember-300); }
+  .c-form { position: relative; }
+  .c-form--fallback { justify-items: start; }
+  .c-form__fb-title { font: 700 var(--fs-xl)/1.2 var(--font-display); color: var(--gold-100); }
+  .c-form--fallback p { margin: 0; color: var(--muted); }
+</style>
+
+<script>
+  // The form is hidden until this script runs (no JavaScript = no form, only the email address; nothing is posted natively).
+  // No connection to the endpoint is opened here. A request is made only on submit, with the consent box ticked.
+  const form = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (form) {
+    form.hidden = false;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const consent = form.querySelector<HTMLInputElement>('#cf-consent')!;
+    const consentErr = form.querySelector<HTMLElement>('#cf-consent-err')!;
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[required]:not([type="checkbox"]), textarea[required]')];
+
+    const check = (f: HTMLInputElement | HTMLTextAreaElement) => {
+      const err = document.getElementById(f.getAttribute('aria-describedby')!)!;
+      const v = f.value.trim();
+      const ok = f.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) : f.tagName === 'TEXTAREA' ? v.length >= 10 : v.length > 0;
+      f.setAttribute('aria-invalid', String(!ok));
+      err.textContent = ok ? '' : err.dataset.err!;
+      return ok;
+    };
+    const checkConsent = () => {
+      const ok = consent.checked;
+      consent.setAttribute('aria-invalid', String(!ok));
+      consentErr.textContent = ok ? '' : consentErr.dataset.err!;
+      return ok;
+    };
+    fields.forEach((f) => f.addEventListener('blur', () => { if (f.value) check(f); }));
+    consent.addEventListener('change', () => { if (consent.checked) checkConsent(); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'c-form__status'; status.textContent = '';
+      const results = fields.map(check);
+      const consented = checkConsent();
+      if (results.includes(false) || !consented) {
+        status.classList.add('is-err'); status.textContent = status.dataset.invalid!;
+        (results.includes(false) ? fields[results.indexOf(false)] : consent).focus();
+        return;
+      }
+      const data = Object.fromEntries(new FormData(form));
+      if (data.botcheck) return; // honeypot ticked: silently drop
+      btn.disabled = true; btn.textContent = btn.dataset.sending!;
+      try {
+        const res = await fetch(form.dataset.endpoint!, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const json = (await res.json().catch(() => null)) as { success?: unknown } | null;
+        // Success only on an explicit { success: true }: an empty, non-JSON or unexpected body is a failure.
+        if (!res.ok || json?.success !== true) throw new Error('send failed');
+        form.reset();
+        consent.setAttribute('aria-invalid', 'false');
+        status.classList.add('is-ok'); status.textContent = status.dataset.ok!;
+      } catch {
+        status.classList.add('is-err'); status.textContent = status.dataset.fail!;
+      } finally {
+        btn.disabled = false; btn.textContent = btn.dataset.label!;
+      }
+    });
+  }
+</script>

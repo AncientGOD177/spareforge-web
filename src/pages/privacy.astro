@@ -4,7 +4,7 @@ import { NAME, ADDRESS, CONTACT_EMAIL, UPDATED } from '../site';
 import { ROUTES } from '../i18n';
 const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(UPDATED));
 ---
-<Prose lang="en" route="privacy" title="Privacy Policy · SpareForge" heading="Privacy Policy" kicker="Legal" updated={updated} description="How spareforge.net, the Discord server and the game SpareForge handle your data.">
+<Prose lang="en" route="privacy" title="Privacy Policy · SpareForge" heading="Privacy Policy" kicker="Legal" updated={updated} description="How spareforge.net, the contact form, the Discord server and the game SpareForge handle your data.">
   <p class="note">This is an English translation for convenience. The <a href={ROUTES.privacy.de}>German Datenschutzerklärung</a> is the legally binding version.</p>
   <p>This policy covers the website spareforge.net and the game SpareForge. It explains which personal data is processed when you visit the site, contact us, or join the alpha.</p>
 
@@ -21,9 +21,9 @@ const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
   <h2>2. At a glance</h2>
   <ul>
     <li>The site sets <strong>no cookies of its own</strong> and uses <strong>no analytics, tracking or advertising</strong>.</li>
-    <li>Fonts, images, videos and scripts are served from spareforge.net itself. <strong>Nothing is loaded from third parties</strong> when you open a page, including no Google Fonts. The only exception is the optional Steam widget (section 5), which loads only after you agree or click.</li>
+    <li>Fonts, images, videos and scripts are served from spareforge.net itself. <strong>Nothing is loaded from third parties</strong> when you open a page, including no Google Fonts. The only exceptions are the optional Steam widget (section 6), which loads only after you agree or click, and sending the contact form (section 5), which requires your explicit consent.</li>
     <li>Videos load only after you press play. They are also hosted on spareforge.net; there is no YouTube embed.</li>
-    <li>The cookie banner therefore only asks about this optional external content.</li>
+    <li>The cookie banner therefore only asks about the optional external content. The contact form has its own consent box.</li>
   </ul>
 
   <h2>3. Hosting and server logs (GitHub Pages)</h2>
@@ -38,8 +38,21 @@ const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
   <h2>4. Contact by email</h2>
   <p>If you email us, we process your address and your message to reply (Art. 6(1)(b) or (f) GDPR). Our mailbox is hosted by Gmail, provided by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland; data may be transferred to the USA, which Google bases on the EU-US Data Privacy Framework. We delete emails once the matter is settled and no retention duties apply.</p>
 
-  <h2>5. Cookies, local storage and external content</h2>
-  <p>The site itself sets no cookies and, by default, loads nothing from third parties. Only the following can be stored or loaded.</p>
+  <h2 id="contact-form">5. Contact form (Web3Forms)</h2>
+  <p>You can reach us through the <a href={ROUTES.contact.en}>contact form</a>. Using it is optional: you can always write to us by email (section 4) without any third-party service. The form is run by the service Web3Forms (<a href="https://web3forms.com" rel="noopener">web3forms.com</a>), operated by Web3Creative, Kerala, India. According to the provider, its servers are located in the USA (US-East region). <strong>There is no connection to Web3Forms when you open the page.</strong> Your entries are transmitted only if you tick the consent box next to the form and press "Send message"; your browser then sends them directly to Web3Forms, which forwards them to us by email. Without the tick, the form does not send anything.</p>
+  <ul>
+    <li><strong>Data:</strong> name, email address, subject and message, plus the technical data of every transfer (IP address, time, user agent).</li>
+    <li><strong>Purpose:</strong> handling and answering your request.</li>
+    <li><strong>Legal basis:</strong> for the transfer to Web3Forms in a third country, your explicit consent (Art. 49(1)(a) GDPR), which you give with the checkbox. For the handling of your request itself, Art. 6(1)(b) GDPR where it aims at a contract or pre-contractual steps, otherwise Art. 6(1)(f) GDPR (our legitimate interest in answering requests).</li>
+    <li><strong>Transfer to third countries and risks:</strong> your entries are transferred to India (the provider's seat) and the USA (its servers). There is no EU adequacy decision covering this transfer, and Web3Forms does not state a certification under the EU-US Data Privacy Framework. The level of data protection there may therefore not be comparable to that in the EU, and authorities there may be able to access the data. You accept this risk by giving your consent. If you do not want that, write to us by email instead.</li>
+    <li><strong>Recipient:</strong> Web3Forms (Web3Creative) as the service provider that forwards your message to us; we receive the message by email (section 4).</li>
+    <li><strong>Retention:</strong> according to Web3Forms, form submissions are not stored but only forwarded; server logs with technical data are deleted there about every two months. We delete your message once your request is settled, unless statutory retention duties apply.</li>
+    <li><strong>Withdrawal:</strong> you can withdraw your consent at any time with effect for the future by email to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. The lawfulness of the processing carried out until then is not affected.</li>
+    <li>The form contains a hidden field that catches spam bots. It stores nothing on your device.</li>
+  </ul>
+
+  <h2>6. Cookies, local storage and external content</h2>
+  <p>The site itself sets no cookies and, by default, loads nothing from third parties. Apart from the optional, consent-controlled Steam widget and the sending of the contact form (only after your explicit consent), there are no connections to third parties. Only the following can be stored or loaded.</p>
 
   <h3>Strictly necessary: local storage on your device</h3>
   <p>The site only stores something on your device when you choose a setting yourself. Until then, storage stays empty.</p>
@@ -65,12 +78,12 @@ const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
     <li>Consent is voluntary. Without it, you lose nothing: the normal Steam link stays available.</li>
   </ul>
 
-  <h2>6. Links to other services</h2>
+  <h2>7. Links to other services</h2>
   <p>We link to Steam (Valve Corporation), Discord, TikTok, Instagram, YouTube and the Godot Engine website. These are plain links, not embeds: your browser only connects to a provider when you click, and that provider is then responsible under its own privacy policy.</p>
   <h3>Our profiles on Instagram, TikTok and YouTube</h3>
   <p>We run profiles on Instagram (Meta Platforms Ireland Limited), TikTok (TikTok Technology Limited) and YouTube (Google Ireland Limited). When you visit or interact with a profile, the platform processes your data under its own privacy policy. The platforms offer their own statistics functions; to our knowledge we only see aggregated figures such as reach or views. Depending on the platform, the provider and we may be jointly responsible for parts of this processing. Our interest is to inform about the game and to communicate with the community (Art. 6(1)(f) GDPR). You can exercise your rights directly with the platform; its privacy policy explains how.</p>
 
-  <h2>7. Discord server, bot and alpha tester application</h2>
+  <h2>8. Discord server, bot and alpha tester application</h2>
   <p>Our community runs on a Discord server. The platform is provided by Discord Inc., 444 De Haro Street, Suite 200, San Francisco, CA 94107, USA; everything that happens on Discord itself is covered by <a href="https://discord.com/privacy" rel="noopener">Discord's privacy policy</a>. Discord Inc. is based in the USA; according to Discord, transfers outside the EEA rely on appropriate safeguards (for example the EU-US Data Privacy Framework or standard contractual clauses). Details are in Discord's privacy policy. When you apply with <code>/apply</code> or "Become a tester", the server admins see your Discord name and your application. If you are accepted, the bot gives you the tester role and sends you a direct message with instructions: you request playtest access yourself on the Steam store page, and we let you in from there. The bot does not send or assign any download keys.</p>
   <p>The bot stores only what it needs, each record linked to a Discord user ID: tester applications (the form answers such as name or nickname, PC specs, weekly testing time, experience and motivation, plus status and review note), warnings and moderation actions, and bug, suggestion and ticket records. Ticket transcripts are posted to a staff channel and sent to the ticket opener on Discord. Transcripts in the staff channel are deleted automatically after 90 days (pinned messages excluded). Declined applications are deleted automatically 90 days after review. Applications of members who left are removed 30 days after they left. In the past, personal itch.io keys were assigned to accepted testers; no new keys are issued, and any such key still on record is revoked and unlinked from the person when the data is deleted. Anyone can run <code>/privacy export</code> to get their data and <code>/privacy request-delete</code> to ask for deletion. Deletion removes applications and warnings, revokes any remaining old key, and anonymizes mod actions, bugs, suggestions and tickets; entries in the team log described below are not covered by this command. Backups keep the newest 7 copies, so deleted data disappears from them as they rotate. Messages users wrote on Discord itself are governed by Discord.</p>
   <p>The bot also keeps a log in a Discord channel that only the team can see. It records joins and leaves, role and nickname changes, the end of timeouts, bans and unbans, and edited, deleted and bulk-deleted messages including their content, each with the Discord name and user ID, as well as moderation actions, including the content of messages removed by the automatic spam filter. The purpose is to trace rule violations and to protect the community; the legal basis is Art. 6(1)(f) GDPR. Messages from the bot and notices from Discord's AutoMod in the mod log channel are deleted automatically after 30 days (pinned messages excluded). If you want entries about you removed earlier, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>; we then weigh your request against the purpose of the log.</p>
@@ -83,7 +96,7 @@ const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
     <li>The Steam store page is operated by Valve Corporation, USA. When you open it, wishlist the game or request playtest access, <a href="https://store.steampowered.com/privacy_agreement/" rel="noopener">Steam's privacy policy</a> applies. We do not receive your Steam account data.</li>
   </ul>
 
-  <h2>8. The game</h2>
+  <h2>9. The game</h2>
   <ul>
     <li>SpareForge is a single-player game with LAN co-op. It does not require its own SpareForge account; to play it through Steam, you need a Steam account.</li>
     <li>Save files stay on your own computer. The game does not send them to us.</li>
@@ -92,7 +105,7 @@ const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
   </ul>
   <p>Before the game gets any online feature, this policy will be updated.</p>
 
-  <h2>9. Your rights</h2>
+  <h2>10. Your rights</h2>
   <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on Art. 6(1)(f) GDPR (Art. 21). You can withdraw any consent at any time with effect for the future (Art. 7(3)). Just write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
   <p class="note"><strong>Right to object (Art. 21 GDPR): where we process your data on the basis of our legitimate interests (Art. 6(1)(f) GDPR), you may object at any time, on grounds relating to your particular situation. We will then stop the processing unless we can show compelling legitimate grounds that override your interests, rights and freedoms, or the processing serves to establish, exercise or defend legal claims. An email to {CONTACT_EMAIL} is enough.</strong></p>
   <p>You may also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR). The authority responsible for us is:</p>
@@ -102,10 +115,10 @@ const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
     40213 Düsseldorf, Germany
   </address>
 
-  <h2>10. No obligation, automated moderation</h2>
+  <h2>11. No obligation, automated moderation</h2>
   <p>You are not obliged to provide data. Without the technical connection data the site cannot be delivered, and without contact details we cannot reply.</p>
   <p>On our Discord server the bot checks messages automatically for spam-like content (such as invite links, links that are not allowed, mass mentions, excessive capitals or emojis) and for flooding (many or repeated messages in a short time). It deletes such messages and can set a short timeout for flooding. After a certain number of warnings, issued by the team or, if enabled, by the bot itself, a timeout or a kick follows automatically. The raid protection checks the age of an account when it joins; young accounts are flagged for the team and, depending on the setting, can be timed out or removed. Each of these measures can be reviewed by a human on request, through a ticket on the server or by email to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. In addition, we use Discord's own AutoMod feature, which blocks messages containing insults, sexual content or spam; this processing runs at Discord. Beyond this there is no automated decision-making or profiling.</p>
 
-  <h2>11. Changes</h2>
+  <h2>12. Changes</h2>
   <p>When the site or the game changes, we update this policy. The version published here, with the date above, applies.</p>
 </Prose>

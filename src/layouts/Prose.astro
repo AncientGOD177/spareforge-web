@@ -19,9 +19,10 @@ const updatedLabel = lang === 'de' ? 'Stand' : 'Last updated';
 const raw = await Astro.slots.render('default');
 const toc: { id: string; text: string }[] = [];
 const body = raw.replace(/<h2([^>]*)>([\s\S]*?)<\/h2>/g, (_m: string, attrs: string, inner: string) => {
-  const id = `s${toc.length + 1}`;
+  const own = /\sid="([^"]+)"/.exec(attrs);
+  const id = own ? own[1] : `s${toc.length + 1}`;
   toc.push({ id, text: inner.replace(/<[^>]+>/g, '') });
-  return `<h2${attrs} id="${id}">${inner}</h2>`;
+  return own ? `<h2${attrs}>${inner}</h2>` : `<h2${attrs} id="${id}">${inner}</h2>`;
 });
 const showToc = !Astro.slots.has('aside') && toc.length >= 5;
 ---

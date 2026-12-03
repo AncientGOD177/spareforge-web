@@ -31,7 +31,7 @@ export const HOME = {
         { id: 'coop', title: 'Play together on LAN', text: 'Up to four players on your home network: party, trading, chat and arena duels.', chip: 'LAN · up to 4' },
       ],
       also: 'Also in the alpha',
-      alsoList: ['Base level 150 + job levels', 'Quest guidance on minimap and world map', 'New-player tutorial and Guide book (F1)', 'Cards and reforging', 'Buy back your last 20 sales', 'Durability and repairs'],
+      alsoList: ['Base level 150 + job levels', 'Quest guidance on minimap and world map', 'New-player tutorial and Guide book (F1)', 'Cards and reforging', 'Buy back your last 20 sales', 'Durability and repairs', 'Rebindable keys and mouse buttons'],
     },
     jobs: {
       kicker: 'Classes',
@@ -144,7 +144,7 @@ export const HOME = {
         { id: 'coop', title: 'Zusammen im LAN', text: 'Bis zu vier Spieler im Heimnetzwerk: Gruppe, Handel, Chat und Arena-Duelle.', chip: 'LAN · bis zu 4' },
       ],
       also: 'Außerdem in der Alpha',
-      alsoList: ['Basislevel 150 + Joblevel', 'Quest-Wegweiser auf Minimap und Weltkarte', 'Einsteiger-Tutorial und Handbuch (F1)', 'Karten und Umschmieden', 'Rückkauf deiner letzten 20 Verkäufe', 'Haltbarkeit und Reparatur'],
+      alsoList: ['Basislevel 150 + Joblevel', 'Quest-Wegweiser auf Minimap und Weltkarte', 'Einsteiger-Tutorial und Handbuch (F1)', 'Karten und Umschmieden', 'Rückkauf deiner letzten 20 Verkäufe', 'Haltbarkeit und Reparatur', 'Frei belegbare Tasten und Maustasten'],
     },
     jobs: {
       kicker: 'Klassen',
@@ -239,7 +239,8 @@ export const HOME = {
 export const ROADMAP = {
   en: {
     now: [
-      { v: '0.1.7', items: ['Class balance: similar damage for every class, supports heal and buff', '+20 % base EXP', 'Paid class change at Tutor Wennick', 'Shop confirm dialog and instant quantity input', 'Equipment docked to the inventory, drag to equip', 'Translations for 12 languages and fixes', 'Co-op needs everyone on 0.1.7'] },
+      { v: '0.1.8', items: ['Rebindable keys and mouse buttons, primary and alternative per action', 'Camera drag rebindable, camera rotation can be switched off', 'Click to move finds a way around obstacles', 'Hold Shift to attack without moving', 'Monsters get stronger from the entrance to the exit portal', 'Burrow Rats toned down', 'Co-op needs everyone on 0.1.8'] },
+      { v: '0.1.7', items: ['Class balance: similar damage for every class, supports heal and buff', '+20 % base EXP', 'Paid class change at Tutor Wennick', 'Shop confirm dialog and instant quantity input', 'Equipment docked to the inventory, drag to equip', 'Translations for 12 languages and fixes'] },
       { v: '0.1.6', items: ['Skill effects for every active skill', '12 languages with a live switch', 'New-player tutorial and Guide book (F1)', 'Quest guidance on minimap and world map', 'Warrior and Vanguard tank pass', 'Auto-loot (V), buy back, refine glow'] },
       { v: '0.1.5', items: ['SpareForge gets its own names: Crowns, Apex bosses'] },
       { v: '0.1.4', items: ['Random affixes from Crude to Perfect', 'Reforging at the blacksmith', 'Cast speed and gloves'] },
@@ -248,7 +249,8 @@ export const ROADMAP = {
   },
   de: {
     now: [
-      { v: '0.1.7', items: ['Klassen-Balance: ähnlicher Schaden für alle Klassen, Supporter heilen und buffen', '+20 % Basis-EXP', 'Kostenpflichtiger Klassenwechsel bei Tutor Wennick', 'Shop-Bestätigungsdialog und sofortige Mengeneingabe', 'Ausrüstung am Inventar angedockt, per Drag-and-drop anlegen', 'Übersetzungen für 12 Sprachen und Fehlerbehebungen', 'Koop nur, wenn alle auf 0.1.7 sind'] },
+      { v: '0.1.8', items: ['Tasten und Maustasten frei belegbar, Haupt- und Alternativtaste je Aktion', 'Kamera-Ziehen frei belegbar, Kameradrehung abschaltbar', 'Klick zum Laufen findet den Weg um Hindernisse', 'Shift halten: angreifen ohne Laufen', 'Monster werden vom Eingang zum Ausgangsportal stärker', 'Wühlratten entschärft', 'Koop nur, wenn alle auf 0.1.8 sind'] },
+      { v: '0.1.7', items: ['Klassen-Balance: ähnlicher Schaden für alle Klassen, Supporter heilen und buffen', '+20 % Basis-EXP', 'Kostenpflichtiger Klassenwechsel bei Tutor Wennick', 'Shop-Bestätigungsdialog und sofortige Mengeneingabe', 'Ausrüstung am Inventar angedockt, per Drag-and-drop anlegen', 'Übersetzungen für 12 Sprachen und Fehlerbehebungen'] },
       { v: '0.1.6', items: ['Eigene Effekte für jeden aktiven Skill', '12 Sprachen mit Live-Wechsel', 'Einsteiger-Tutorial und Handbuch (F1)', 'Quest-Wegweiser auf Minimap und Weltkarte', 'Tank-Überarbeitung für Krieger und Vorkämpfer', 'Auto-Loot (V), Rückkauf, Verfeinerungs-Glanz'] },
       { v: '0.1.5', items: ['SpareForge bekommt eigene Namen: Crowns, Apex-Bosse'] },
       { v: '0.1.4', items: ['Zufällige Affixe von Crude bis Perfect', 'Umschmieden beim Schmied', 'Zaubergeschwindigkeit und Handschuhe'] },

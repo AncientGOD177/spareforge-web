@@ -122,16 +122,16 @@ export const UI = {
 
 export const META = {
   en: {
-    title: 'SpareForge: Pixel Action RPG with 4-Player LAN Co-op',
+    title: 'SpareForge: Pixel Action RPG with 4-Player Co-op',
     description:
-      'Original pixel-art action RPG with 6 classes, 12 jobs, 20 regions and loot that rolls. Solo or in 4-player LAN co-op. Coming soon on Steam: wishlist it now.',
+      'Original pixel-art action RPG with 6 classes, 12 jobs, 20 regions and loot that rolls. Solo or 4-player co-op via Steam or LAN. Coming soon on Steam: wishlist it now.',
     ogAlt: 'SpareForge logo with the Alpha plate next to a red drake boss fight',
     locale: 'en_US',
   },
   de: {
-    title: 'SpareForge: Pixel-Action-RPG mit 4-Spieler-LAN-Koop',
+    title: 'SpareForge: Pixel-Action-RPG mit 4-Spieler-Koop',
     description:
-      'Eigenständiges Pixel-Action-RPG mit 6 Klassen, 12 Jobs, 20 Regionen und Beute mit Zufallswerten. Solo oder im LAN-Koop für bis zu 4 Spieler. Bald auf Steam: jetzt auf die Wunschliste.',
+      'Eigenständiges Pixel-Action-RPG mit 6 Klassen, 12 Jobs, 20 Regionen und Beute mit Zufallswerten. Solo oder zu viert im Koop über Steam oder LAN. Bald auf Steam: jetzt auf die Wunschliste.',
     ogAlt: 'SpareForge-Logo mit Alpha-Schild neben einem Bosskampf gegen einen roten Drachen',
     locale: 'de_DE',
   },

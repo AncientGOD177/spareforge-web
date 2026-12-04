@@ -1,8 +1,8 @@
 ---
 import Prose from '../layouts/Prose.astro';
-import { NAME, ADDRESS, CONTACT_EMAIL, UPDATED } from '../site';
+import { NAME, ADDRESS, CONTACT_EMAIL } from '../site';
 import { ROUTES } from '../i18n';
-const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(UPDATED));
+const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date('2026-12-04'));
 ---
 <Prose lang="en" route="privacy" title="Privacy Policy · SpareForge" heading="Privacy Policy" kicker="Legal" updated={updated} description="How spareforge.net, the contact form, the Discord server and the game SpareForge handle your data.">
   <p class="note">This is an English translation for convenience. The <a href={ROUTES.privacy.de}>German Datenschutzerklärung</a> is the legally binding version.</p>
@@ -98,12 +98,29 @@ const updated = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long'
 
   <h2>9. The game</h2>
   <ul>
-    <li>SpareForge is a single-player game with LAN co-op. It does not require its own SpareForge account; to play it through Steam, you need a Steam account.</li>
+    <li>SpareForge is a single-player game with co-op on a local network (LAN) and online co-op over Steam. It does not require its own SpareForge account; to play it through Steam, you need a Steam account.</li>
     <li>Save files stay on your own computer. The game does not send them to us.</li>
-    <li>LAN co-op connects computers on your own network. Traffic does not go through our servers.</li>
     <li>The game is installed and updated through Steam and uses Steamworks services provided by Valve. Steam's privacy policy applies to the data Steam processes in this context.</li>
+    <li>We run no game servers for either kind of co-op, and the game sends no co-op data, usage statistics or crash reports to us.</li>
   </ul>
-  <p>Before the game gets any online feature, this policy will be updated.</p>
+
+  <h3>LAN co-op</h3>
+  <p>LAN co-op connects computers on your own network. Traffic does not go through our servers. While you host, the game announces the session on the local network (session name, character name, current map, number of players, port and version). The other computers involved can see your local IP address.</p>
+
+  <h3>Online co-op over Steam</h3>
+  <p>Online co-op is optional. Data is only exchanged with other players once you host or join an online game. When the Steam version starts, it already prepares the connection to Valve's relay network.</p>
+  <ul>
+    <li><strong>Data for Steam (Valve):</strong> your Steam account (Steam ID), the online game you create or join (a Steam lobby for friends, with session name, game identifier and version; the suggested session name contains your character name), a status that your Steam friends can see ("In a SpareForge co-op game", with the information needed to join) and the connection data, including your IP address.</li>
+    <li><strong>Data for fellow players:</strong> your Steam ID and thereby your Steam profile as Steam shows it to them; your character (name, class, levels, appearance, equipment, pet and mount, health and spell points, effects, combat values); your current map, position and actions; and what you send, such as chat messages, whispers and trade, duel or friend requests. Messages, including whispers, pass through the host's computer. We cannot control what other players do with what they see or receive. If a fellow player is outside the European Economic Area, the data goes there.</li>
+    <li><strong>Connection and IP address:</strong> the connection runs through Steam's networking. Valve offers a relay network (Steam Datagram Relay) that is designed to keep players' IP addresses from being revealed. Depending on Steam's settings and the network, a direct connection may be possible, so we cannot guarantee that fellow players do not learn your IP address.</li>
+    <li><strong>Stored on your computer:</strong> your in-game friends and block lists (character names of other players) and the game's technical log files, which may contain character names of fellow players, for example in notes of the cheat protection. We do not receive these files unless you send them to us yourself. You can remove entries in the game or delete the files.</li>
+    <li><strong>Cheat protection:</strong> the host's game automatically checks the data of the other players for implausible values and can reject or remove a player from that session.</li>
+    <li><strong>Recipients:</strong> Valve Corporation, P.O. Box 1688, Bellevue, WA 98009, USA, which processes data as an independent controller under <a href="https://store.steampowered.com/privacy_agreement/" rel="noopener">Steam's privacy policy</a>, and the players in your online game.</li>
+    <li><strong>Third country:</strong> Valve is based in the USA. According to its privacy policy, Valve has certified under the EU-US Data Privacy Framework and also uses standard contractual clauses.</li>
+    <li><strong>Legal basis:</strong> where we are responsible for this processing, Art. 6(1)(b) GDPR (providing the online co-op you choose to use) and, for preparing the relay connection at start and for the cheat protection, Art. 6(1)(f) GDPR (our legitimate interest in a working and fair co-op).</li>
+    <li><strong>Retention:</strong> we receive and store none of this data. The files on your computer remain until you delete them; for data held by Valve, Steam's privacy policy applies.</li>
+  </ul>
+  <p>Before the game gets further online features, this policy will be updated.</p>
 
   <h2>10. Your rights</h2>
   <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on Art. 6(1)(f) GDPR (Art. 21). You can withdraw any consent at any time with effect for the future (Art. 7(3)). Just write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>

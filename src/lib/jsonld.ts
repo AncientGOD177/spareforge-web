@@ -33,8 +33,8 @@ export function homeGraph(lang: Lang, posters: Record<string, string>) {
       {
         '@type': 'VideoGame', '@id': `${SITE}/#game`, name: 'SpareForge', url: home,
         description: lang === 'de'
-          ? 'Eigenständiges Pixel-Action-RPG mit LAN-Koop für bis zu 4 Spieler, bald auf Steam.'
-          : 'Original pixel-art action RPG with 4-player LAN co-op, coming soon to Steam.',
+          ? 'Eigenständiges Pixel-Action-RPG mit Koop über Steam oder LAN für bis zu 4 Spieler, bald auf Steam.'
+          : 'Original pixel-art action RPG with 4-player co-op over Steam or LAN, coming soon to Steam.',
         image: abs(lang === 'de' ? '/img/og-v2-de.jpg' : '/img/og-v2.jpg'),
         genre: ['Action RPG', 'Pixel art', 'Co-op'],
         gamePlatform: 'PC', operatingSystem: 'Windows',

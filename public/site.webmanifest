@@ -1,7 +1,7 @@
 {
   "name": "SpareForge",
   "short_name": "SpareForge",
-  "description": "Pixel action RPG in free alpha with 4-player LAN co-op.",
+  "description": "Pixel action RPG with 4-player co-op over Steam or LAN.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#0b0720",

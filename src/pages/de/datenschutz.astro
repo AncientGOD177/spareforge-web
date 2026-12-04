@@ -1,8 +1,8 @@
 ---
 import Prose from '../../layouts/Prose.astro';
-import { NAME, ADDRESS, CONTACT_EMAIL, UPDATED } from '../../site';
+import { NAME, ADDRESS, CONTACT_EMAIL } from '../../site';
 import { ROUTES } from '../../i18n';
-const stand = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(UPDATED));
+const stand = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date('2026-12-04'));
 ---
 <Prose lang="de" route="privacy" title="Datenschutzerklärung · SpareForge" heading="Datenschutzerklärung" kicker="Rechtliches" updated={stand} description="Wie spareforge.net, das Kontaktformular, der Discord-Server und das Spiel SpareForge mit deinen Daten umgehen.">
   <p>Diese Erklärung gilt für die Website spareforge.net und das Spiel SpareForge. Sie beschreibt, welche personenbezogenen Daten beim Besuch der Website, bei einer Kontaktaufnahme und beim Zugang zur Alpha verarbeitet werden.</p>
@@ -97,12 +97,29 @@ const stand = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long', 
 
   <h2>9. Das Spiel</h2>
   <ul>
-    <li>SpareForge ist ein Einzelspieler-Spiel mit LAN-Koop und braucht kein eigenes SpareForge-Konto; um es über Steam zu spielen, ist ein Steam-Konto nötig.</li>
+    <li>SpareForge ist ein Einzelspieler-Spiel mit Koop im lokalen Netzwerk (LAN) und Online-Koop über Steam. Es braucht kein eigenes SpareForge-Konto; um es über Steam zu spielen, ist ein Steam-Konto nötig.</li>
     <li>Spielstände bleiben auf deinem Computer. Das Spiel sendet sie nicht an uns.</li>
-    <li>Der LAN-Koop verbindet Computer in deinem eigenen Netzwerk. Der Datenverkehr läuft nicht über unsere Server.</li>
     <li>Das Spiel wird über Steam installiert und aktualisiert und nutzt Steamworks-Dienste von Valve. Für die Daten, die Steam in diesem Zusammenhang verarbeitet, gilt die Datenschutzerklärung von Steam.</li>
+    <li>Wir betreiben für keine der beiden Koop-Arten Spielserver, und das Spiel sendet uns weder Koop-Daten noch Nutzungsstatistiken oder Absturzberichte.</li>
   </ul>
-  <p>Sobald das Spiel Online-Funktionen bekommt, wird diese Erklärung vorher ergänzt.</p>
+
+  <h3>LAN-Koop</h3>
+  <p>Der LAN-Koop verbindet Computer in deinem eigenen Netzwerk. Der Datenverkehr läuft nicht über unsere Server. Während du hostest, kündigt das Spiel die Sitzung im lokalen Netzwerk an (Sitzungsname, Charaktername, aktuelle Karte, Spielerzahl, Port und Version). Die beteiligten Computer können deine lokale IP-Adresse sehen.</p>
+
+  <h3>Online-Koop über Steam</h3>
+  <p>Der Online-Koop ist freiwillig. Daten werden erst mit anderen Spielern ausgetauscht, wenn du ein Online-Spiel hostest oder ihm beitrittst. Schon beim Start bereitet die Steam-Version die Verbindung zum Relay-Netzwerk von Valve vor.</p>
+  <ul>
+    <li><strong>Daten für Steam (Valve):</strong> dein Steam-Konto (Steam-ID), das Online-Spiel, das du erstellst oder dem du beitrittst (eine Steam-Lobby für Freunde mit Sitzungsname, Spielkennung und Version; der vorgeschlagene Sitzungsname enthält deinen Charakternamen), ein für deine Steam-Freunde sichtbarer Status („In a SpareForge co-op game“, mit der zum Beitreten nötigen Angabe) sowie die Verbindungsdaten einschließlich deiner IP-Adresse.</li>
+    <li><strong>Daten für Mitspieler:</strong> deine Steam-ID und damit dein Steam-Profil, so wie Steam es ihnen anzeigt; dein Charakter (Name, Klasse, Stufen, Aussehen, Ausrüstung, Begleiter und Reittier, Lebens- und Zauberpunkte, Effekte, Kampfwerte); deine aktuelle Karte, Position und Aktionen; sowie das, was du sendest, etwa Chatnachrichten, Flüsternachrichten und Handels-, Duell- oder Freundschaftsanfragen. Nachrichten, auch geflüsterte, laufen über den Computer des Hosts. Was Mitspieler mit dem machen, was sie sehen oder erhalten, können wir nicht beeinflussen. Befindet sich ein Mitspieler außerhalb des Europäischen Wirtschaftsraums, gelangen die Daten dorthin.</li>
+    <li><strong>Verbindung und IP-Adresse:</strong> Die Verbindung läuft über die Netzwerkdienste von Steam. Valve bietet ein Relay-Netzwerk (Steam Datagram Relay) an, das verhindern soll, dass die IP-Adressen der Spieler offengelegt werden. Je nach Steam-Einstellungen und Netzwerk kann eine direkte Verbindung möglich sein; wir können deshalb nicht garantieren, dass Mitspieler deine IP-Adresse nicht erfahren.</li>
+    <li><strong>Speicherung auf deinem Computer:</strong> deine Freundes- und Blockierliste im Spiel (Charakternamen anderer Spieler) sowie die technischen Protokolldateien des Spiels, die Charakternamen von Mitspielern enthalten können, etwa in Meldungen des Cheat-Schutzes. Wir erhalten diese Dateien nicht, außer du schickst sie uns selbst. Du kannst Einträge im Spiel entfernen oder die Dateien löschen.</li>
+    <li><strong>Cheat-Schutz:</strong> Das Spiel des Hosts prüft die Daten der Mitspieler automatisch auf unplausible Werte und kann einen Spieler abweisen oder aus dieser Sitzung entfernen.</li>
+    <li><strong>Empfänger:</strong> die Valve Corporation, P.O. Box 1688, Bellevue, WA 98009, USA, die Daten als eigenständig Verantwortliche nach der <a href="https://store.steampowered.com/privacy_agreement/" rel="noopener">Datenschutzerklärung von Steam</a> verarbeitet, sowie die Spieler in deinem Online-Spiel.</li>
+    <li><strong>Drittland:</strong> Valve hat seinen Sitz in den USA. Nach seiner Datenschutzerklärung ist Valve nach dem EU-US Data Privacy Framework zertifiziert und nutzt außerdem Standardvertragsklauseln.</li>
+    <li><strong>Rechtsgrundlage:</strong> Soweit wir für diese Verarbeitung verantwortlich sind, Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung des Online-Koops, den du nutzen möchtest) sowie für die Vorbereitung der Relay-Verbindung beim Start und für den Cheat-Schutz Art. 6 Abs. 1 lit. f DSGVO (unser berechtigtes Interesse an einem funktionierenden und fairen Koop).</li>
+    <li><strong>Speicherdauer:</strong> Wir erhalten und speichern keine dieser Daten. Die Dateien auf deinem Computer bleiben, bis du sie löschst; für Daten bei Valve gilt die Datenschutzerklärung von Steam.</li>
+  </ul>
+  <p>Bevor das Spiel weitere Online-Funktionen bekommt, wird diese Erklärung ergänzt.</p>
 
   <h2>10. Deine Rechte</h2>
   <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen (Art. 7 Abs. 3). Schreib dazu einfach an <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
